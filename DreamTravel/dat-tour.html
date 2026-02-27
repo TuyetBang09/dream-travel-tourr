@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Đặt tour — DreamTravel</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #faf9f6;
+      --surface: #ffffff;
+      --surface-2: #f2f0eb;
+      --accent: #c17f59;
+      --accent-soft: rgba(193, 127, 89, 0.12);
+      --text: #1a1a1a;
+      --text-muted: #5c5c5c;
+      --border: #e5e2dc;
+    }
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body { font-family: 'Outfit', sans-serif; background: var(--bg); color: var(--text); line-height: 1.6; }
+
+    header {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 100;
+      padding: 1rem 2rem;
+      background: rgba(255, 255, 255, 0.9);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+    }
+    .header-inner {
+      max-width: 1280px; margin: 0 auto;
+      display: flex; align-items: center; justify-content: space-between;
+    }
+    .logo {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.5rem;
+      font-weight: 600;
+      color: var(--accent);
+      text-decoration: none;
+    }
+    nav { display: flex; gap: 2rem; }
+    nav a { color: var(--text-muted); text-decoration: none; font-weight: 500; }
+    nav a:hover { color: var(--accent); }
+    .btn {
+      display: inline-block;
+      padding: 0.65rem 1.4rem;
+      border-radius: 8px;
+      font-weight: 500;
+      text-decoration: none;
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+    .btn-outline { border: 1px solid var(--border); color: var(--text); background: transparent; }
+    .btn-outline:hover { border-color: var(--accent); color: var(--accent); }
+    .btn-primary { background: var(--accent); color: #fff; border: 1px solid var(--accent); }
+    .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 8px 24px rgba(193, 127, 89, 0.35); }
+
+    .page-hero {
+      padding: 7.5rem 2rem 2.5rem;
+      text-align: center;
+      background: linear-gradient(180deg, var(--surface-2) 0%, var(--bg) 100%);
+    }
+    .page-hero h1 {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(2rem, 4vw, 2.6rem);
+      margin-bottom: 0.4rem;
+    }
+    .page-hero p {
+      max-width: 620px;
+      margin: 0 auto;
+      color: var(--text-muted);
+      font-size: 1rem;
+    }
+
+    .booking {
+      padding: 4rem 2rem 5rem;
+    }
+    .booking-inner {
+      max-width: 1180px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 1.1fr 0.9fr;
+      gap: 2rem;
+    }
+    .booking-card {
+      background: var(--surface);
+      border-radius: 24px;
+      border: 1px solid var(--border);
+      padding: 2.25rem 2.25rem 2rem;
+      box-shadow: 0 10px 40px rgba(0,0,0,0.05);
+    }
+    .booking-card h2 {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.7rem;
+      margin-bottom: 0.4rem;
+    }
+    .booking-card p.lead {
+      color: var(--text-muted);
+      margin-bottom: 1.5rem;
+      font-size: 1rem;
+    }
+    .booking-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 1rem;
+    }
+    .booking-grid .full { grid-column: 1 / -1; }
+    .field label {
+      display: block;
+      font-size: 0.85rem;
+      font-weight: 500;
+      margin-bottom: 0.35rem;
+      color: var(--text-muted);
+    }
+    .field input,
+    .field select,
+    .field textarea {
+      width: 100%;
+      padding: 0.75rem 0.85rem;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      font-family: inherit;
+      font-size: 0.95rem;
+      outline: none;
+      background: #fff;
+    }
+    .field textarea { min-height: 80px; resize: vertical; }
+    .field input:focus,
+    .field select:focus,
+    .field textarea:focus {
+      border-color: rgba(193,127,89,0.65);
+      box-shadow: 0 0 0 1px rgba(193,127,89,0.15);
+    }
+    .selected-tour {
+      margin-top: 1rem;
+      padding: 0.85rem 0.9rem;
+      border-radius: 12px;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      font-size: 0.9rem;
+      color: var(--text-muted);
+    }
+    .selected-tour strong { color: var(--accent); }
+    .booking-actions {
+      margin-top: 1.5rem;
+      display: flex;
+      gap: 0.75rem;
+      flex-wrap: wrap;
+      align-items: center;
+    }
+    .booking-note { font-size: 0.85rem; color: var(--text-muted); }
+
+    .map-card {
+      background: var(--surface);
+      border-radius: 24px;
+      border: 1px solid var(--border);
+      padding: 1.5rem 1.5rem 1.75rem;
+      box-shadow: 0 10px 40px rgba(0,0,0,0.05);
+    }
+    .map-card h3 {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.3rem;
+      margin-bottom: 0.5rem;
+    }
+    .map-card p { color: var(--text-muted); font-size: 0.9rem; margin-bottom: 0.75rem; }
+    .map-info { list-style: none; padding: 0; margin: 0 0 0.85rem; color: var(--text-muted); font-size: 0.9rem; }
+    .map-info li + li { margin-top: 0.25rem; }
+    .map-frame { border-radius: 16px; overflow: hidden; border: 1px solid var(--border); margin-top: 0.5rem; }
+    .map-frame iframe { width: 100%; height: 220px; border: 0; }
+
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 3rem 2rem 2rem;
+      max-width: 1280px;
+      margin: 0 auto;
+      background: var(--surface);
+      margin-top: 1rem;
+    }
+    .footer-inner { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 2rem; margin-bottom: 2rem; }
+    .footer-brand p { color: var(--text-muted); font-size: 0.9rem; }
+    .footer-links { display: flex; gap: 2rem; }
+    .footer-links a { color: var(--text-muted); text-decoration: none; }
+    .footer-links a:hover { color: var(--accent); }
+    .footer-bottom { padding-top: 1.5rem; border-top: 1px solid var(--border); color: var(--text-muted); font-size: 0.85rem; text-align: center; }
+
+    @media (max-width: 900px) {
+      .booking-inner { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 768px) {
+      nav { display: none; }
+      .page-hero { padding-top: 6.5rem; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="header-inner">
+      <a href="index.html" class="logo">DreamTravel</a>
+      <nav>
+        <a href="index.html#tours">Tour</a>
+        <a href="diem-den.html">Điểm đến</a>
+        <a href="dat-tour.html">Đặt tour</a>
+        <a href="lien-he.html#contact">Thông tin liên hệ</a>
+      </nav>
+      <div>
+        <a href="#" class="btn btn-outline">Đăng nhập</a>
+        <a href="index.html#tours" class="btn btn-primary">Xem tour</a>
+      </div>
+    </div>
+  </header>
+
+  <div class="page-hero">
+    <h1>Thông tin liên hệ</h1>
+    <p>Nếu bạn cần tư vấn tour, báo giá chi tiết hoặc hỗ trợ nhanh, hãy sử dụng thông tin dưới đây để kết nối với DreamTravel.</p>
+  </div>
+
+  <main id="contact" class="booking">
+    <div class="booking-inner">
+      <div class="booking-card">
+        <h2>Thông tin liên hệ</h2>
+        <p class="lead">Bạn có thể liên hệ DreamTravel qua các kênh sau để được tư vấn tour, báo giá chi tiết hoặc hỗ trợ trong quá trình đặt tour.</p>
+        <div class="booking-grid">
+          <div class="field full">
+            <label>Hotline</label>
+            <div class="selected-tour"><strong>1900 123 456</strong> (8:00 – 21:00, tất cả các ngày)</div>
+          </div>
+          <div class="field full">
+            <label>Email</label>
+            <div class="selected-tour"><strong>support@dreamtravel.vn</strong></div>
+          </div>
+          <div class="field full">
+            <label>Zalo</label>
+            <div class="selected-tour">Kết bạn Zalo số <strong>09xx xxx xxx</strong> để chat và nhận hình ảnh, lịch trình chi tiết.</div>
+          </div>
+        </div>
+        <div class="booking-actions">
+          <a href="tel:1900123456" class="btn btn-primary">Gọi hotline ngay</a>
+          <a href="mailto:support@dreamtravel.vn" class="btn btn-outline">Gửi email</a>
+        </div>
+      </div>
+      <div class="map-card">
+        <h3>Bản đồ văn phòng DreamTravel</h3>
+        <p>Xem vị trí văn phòng trên bản đồ để tiện đường ghé tư vấn hoặc hoàn tất thanh toán trực tiếp.</p>
+        <ul class="map-info">
+          <li><strong>Địa chỉ:</strong> 123 Đường Du Lịch, Quận 1, TP. Hồ Chí Minh</li>
+        </ul>
+        <div class="map-frame">
+          <iframe
+            loading="lazy"
+            referrerpolicy="no-referrer-when-downgrade"
+            src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3919.535630810037!2d106.700423!3d10.771871!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x31752f3ebd0xxxx%3A0xaaaaaaaaaaaaaaa!2zUXXhuq1uIDEsIFRwLiBI4buNYyBDaMOtbmgsIFZp4buHdCBOYW0!5e0!3m2!1svi!2s!4v1700000000000">
+          </iframe>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <footer>
+    <div class="footer-inner">
+      <div class="footer-brand">
+        <a href="index.html" class="logo">DreamTravel</a>
+        <p>Tour du lịch trọn gói — Trải nghiệm đáng nhớ mỗi chuyến đi.</p>
+      </div>
+      <div class="footer-links">
+        <a href="index.html#tours">Tour</a>
+        <a href="diem-den.html">Điểm đến</a>
+        <a href="chinh-sach.html">Chính sách</a>
+      </div>
+    </div>
+    <div class="footer-bottom">© 2025 DreamTravel. All rights reserved.</div>
+  </footer>
+
+  <script>
+    // Trang thông tin liên hệ hiện tại chỉ hiển thị nội dung tĩnh.
+  </script>
+</body>
+</html>
+

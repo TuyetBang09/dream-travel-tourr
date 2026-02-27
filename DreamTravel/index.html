@@ -1,0 +1,669 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>DreamTravel — Tour du lịch trọn gói</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #faf9f6;
+      --surface: #ffffff;
+      --surface-2: #f2f0eb;
+      --accent: #c17f59;
+      --accent-soft: rgba(193, 127, 89, 0.12);
+      --text: #1a1a1a;
+      --text-muted: #5c5c5c;
+      --border: #e5e2dc;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Outfit', sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
+
+    /* Header */
+    header {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 100;
+      padding: 1rem 2rem;
+      background: rgba(255, 255, 255, 0.85);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid transparent;
+      transition: border-color 0.3s, box-shadow 0.3s;
+    }
+    header.scrolled {
+      border-color: var(--border);
+      box-shadow: 0 2px 20px rgba(0,0,0,0.06);
+    }
+    .header-inner {
+      max-width: 1280px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .logo {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.5rem;
+      font-weight: 600;
+      color: var(--accent);
+      text-decoration: none;
+    }
+    nav {
+      display: flex;
+      gap: 2rem;
+    }
+    nav a {
+      color: var(--text-muted);
+      text-decoration: none;
+      font-weight: 500;
+      transition: color 0.2s;
+    }
+    nav a:hover {
+      color: var(--accent);
+    }
+    .btn {
+      display: inline-block;
+      padding: 0.65rem 1.4rem;
+      border-radius: 8px;
+      font-weight: 500;
+      text-decoration: none;
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+    .btn-outline {
+      border: 1px solid var(--border);
+      color: var(--text);
+    }
+    .btn-outline:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+    .btn-primary {
+      background: var(--accent);
+      color: #fff;
+    }
+    .btn-primary:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 24px rgba(193, 127, 89, 0.35);
+    }
+
+    /* Hero - full image */
+    .hero {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 6rem 2rem 4rem;
+      position: relative;
+      background: url('https://images.unsplash.com/photo-1528127269322-539801943592?w=1920&q=85') center/cover no-repeat;
+    }
+    .hero::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(180deg, rgba(0,0,0,0.25) 0%, rgba(0,0,0,0.5) 100%);
+    }
+    .hero-content {
+      text-align: center;
+      max-width: 720px;
+      position: relative;
+      z-index: 1;
+      color: #fff;
+    }
+    .hero-badge {
+      display: inline-block;
+      padding: 0.35rem 0.9rem;
+      background: rgba(255,255,255,0.2);
+      border: 1px solid rgba(255,255,255,0.4);
+      border-radius: 100px;
+      font-size: 0.8rem;
+      color: rgba(255,255,255,0.95);
+      margin-bottom: 1.5rem;
+      letter-spacing: 0.05em;
+    }
+    .hero h1 {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(2.5rem, 6vw, 4rem);
+      font-weight: 600;
+      line-height: 1.15;
+      margin-bottom: 1rem;
+      color: #fff;
+      text-shadow: 0 2px 20px rgba(0,0,0,0.3);
+    }
+    .hero h1 span {
+      color: #f5d4a8;
+      font-style: italic;
+    }
+    .hero p {
+      font-size: 1.15rem;
+      color: rgba(255,255,255,0.9);
+      margin-bottom: 2rem;
+      max-width: 520px;
+      margin-left: auto;
+      margin-right: auto;
+      text-shadow: 0 1px 10px rgba(0,0,0,0.2);
+    }
+    .hero-actions {
+      display: flex;
+      gap: 1rem;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+    .hero-actions .btn-primary {
+      background: #fff;
+      color: var(--accent);
+    }
+    .hero-actions .btn-outline {
+      border-color: rgba(255,255,255,0.6);
+      color: #fff;
+    }
+    .hero-actions .btn-outline:hover {
+      border-color: #fff;
+      color: #fff;
+      background: rgba(255,255,255,0.1);
+    }
+
+    /* Gallery strip - hình ảnh điểm du lịch nổi bật */
+    .gallery-strip {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 0;
+      max-width: 1400px;
+      margin: -4rem auto 0;
+      padding: 0 1rem;
+      position: relative;
+      z-index: 10;
+    }
+    .gallery-strip a {
+      aspect-ratio: 4/3;
+      overflow: hidden;
+      border-radius: 12px;
+      margin: 0 4px;
+      box-shadow: 0 12px 40px rgba(0,0,0,0.15);
+      transition: transform 0.3s;
+    }
+    .gallery-strip a:hover {
+      transform: translateY(-6px);
+    }
+    .gallery-strip img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+    .gallery-strip .caption {
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      padding: 1rem;
+      background: linear-gradient(transparent, rgba(0,0,0,0.7));
+      color: #fff;
+      font-weight: 600;
+      font-size: 0.95rem;
+    }
+    .gallery-item {
+      position: relative;
+    }
+    .gallery-item .caption {
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      padding: 0.75rem 1rem;
+      background: linear-gradient(transparent, rgba(0,0,0,0.75));
+      color: #fff;
+      font-weight: 600;
+      font-size: 0.9rem;
+    }
+
+    /* Section common */
+    section {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 5rem 2rem;
+    }
+    .section-header {
+      text-align: center;
+      margin-bottom: 3rem;
+    }
+    .section-header h2 {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(1.8rem, 4vw, 2.5rem);
+      font-weight: 600;
+      margin-bottom: 0.5rem;
+      color: var(--text);
+    }
+    .section-header p {
+      color: var(--text-muted);
+      font-size: 1.05rem;
+    }
+
+    /* Tours grid */
+    .tours-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+      gap: 1.5rem;
+    }
+    .tour-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      overflow: hidden;
+      transition: transform 0.25s, border-color 0.25s, box-shadow 0.25s;
+      text-decoration: none;
+      color: inherit;
+      display: block;
+    }
+    .tour-card:hover {
+      transform: translateY(-6px);
+      border-color: var(--accent);
+      box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
+    }
+    .tour-card-image {
+      height: 200px;
+      overflow: hidden;
+      background: var(--surface-2);
+    }
+    .tour-card-image img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.4s;
+    }
+    .tour-card:hover .tour-card-image img {
+      transform: scale(1.08);
+    }
+    .tour-card-body {
+      padding: 1.5rem;
+    }
+    .tour-card-body h3 {
+      font-size: 1.15rem;
+      font-weight: 600;
+      margin-bottom: 0.5rem;
+    }
+    .tour-card-body p {
+      color: var(--text-muted);
+      font-size: 0.9rem;
+      margin-bottom: 1rem;
+      line-height: 1.5;
+    }
+    .tour-meta {
+      display: flex;
+      gap: 1rem;
+      font-size: 0.85rem;
+      color: var(--text-muted);
+    }
+    .tour-meta span {
+      display: flex;
+      align-items: center;
+      gap: 0.35rem;
+    }
+    .tour-tag {
+      display: inline-block;
+      font-size: 0.7rem;
+      padding: 0.2rem 0.5rem;
+      border-radius: 4px;
+      background: var(--accent-soft);
+      color: var(--accent);
+      margin-bottom: 0.5rem;
+    }
+    .tour-price {
+      margin-top: 1rem;
+      font-weight: 600;
+      color: var(--accent);
+      font-size: 1.1rem;
+    }
+
+
+    /* Footer */
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 3rem 2rem 2rem;
+      max-width: 1280px;
+      margin: 0 auto;
+      background: var(--surface);
+    }
+    .footer-inner {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 2rem;
+      margin-bottom: 2rem;
+    }
+    .footer-brand .logo {
+      display: block;
+      margin-bottom: 0.5rem;
+    }
+    .footer-brand p {
+      color: var(--text-muted);
+      font-size: 0.9rem;
+    }
+    .footer-links {
+      display: flex;
+      gap: 2rem;
+    }
+    .footer-links a {
+      color: var(--text-muted);
+      text-decoration: none;
+      font-size: 0.95rem;
+    }
+    .footer-links a:hover {
+      color: var(--accent);
+    }
+    .footer-bottom {
+      padding-top: 1.5rem;
+      border-top: 1px solid var(--border);
+      color: var(--text-muted);
+      font-size: 0.85rem;
+      text-align: center;
+    }
+
+    @media (max-width: 900px) {
+      .gallery-strip {
+        grid-template-columns: repeat(2, 1fr);
+        margin-top: 2rem;
+      }
+    }
+    @media (max-width: 768px) {
+      nav {
+        display: none;
+      }
+      .hero {
+        padding-top: 5rem;
+      }
+      .gallery-strip {
+        grid-template-columns: 1fr;
+        margin-top: 2rem;
+      }
+      .footer-inner {
+        flex-direction: column;
+        text-align: center;
+      }
+      .footer-links {
+        justify-content: center;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header id="header">
+    <div class="header-inner">
+      <a href="index.html" class="logo">DreamTravel</a>
+      <nav>
+        <a href="#tours">Tour</a>
+        <a href="diem-den.html">Điểm đến</a>
+        <a href="dat-tour.html">Đặt tour</a>
+        <a href="lien-he.html#contact">Thông tin liên hệ</a>
+      </nav>
+      <div>
+        <a href="#" class="btn btn-outline">Đăng nhập</a>
+        <a href="#tours" class="btn btn-primary">Xem tour</a>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="hero-content">
+        <span class="hero-badge">Khám phá thế giới cùng chúng tôi</span>
+        <h1>Hành trình của bạn, <span>giấc mơ của chúng tôi</span></h1>
+        <p>Chọn từ hàng trăm tour du lịch trọn gói, trải nghiệm địa danh đẹp nhất với giá ưu đãi và dịch vụ chu đáo.</p>
+        <div class="hero-actions">
+          <a href="#tours" class="btn btn-primary">Khám phá tour</a>
+          <a href="diem-den.html" class="btn btn-outline">Xem điểm đến</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Hình ảnh nổi bật các điểm du lịch -->
+    <div class="gallery-strip">
+      <a href="diem-den.html" class="gallery-item">
+        <img src="https://booking.muongthanh.com/images/news/2024/09/original/kham-pha-mu-cang-chai_1726020285.jpg" alt="Ruộng bậc thang Sa Pa">
+        <span class="caption">Sa Pa</span>
+      </a>
+      <a href="diem-den.html" class="gallery-item">
+        <img src="https://mia.vn/media/uploads/blog-du-lich/singapore-noi-tieng-ve-cai-gi-1-1717121337.jpg" alt="Singapore">
+        <span class="caption">Singapore</span>
+      </a>
+      <a href="diem-den.html" class="gallery-item">
+        <img src="https://images.unsplash.com/photo-1589829545856-d10d557cf95f?w=600&q=80" alt="Angkor Campuchia">
+        <span class="caption">Angkor</span>
+      </a>
+      <a href="diem-den.html" class="gallery-item">
+        <img src="https://images.unsplash.com/photo-1493976040374-85c8e12f0c0e?w=600&q=80" alt="Tokyo Nhật Bản">
+        <span class="caption">Tokyo</span>
+      </a>
+    </div>
+
+    <section id="tours">
+      <div class="section-header">
+        <h2>Tour nổi bật</h2>
+        <p>Những hành trình được yêu thích nhất — trong nước và quốc tế</p>
+      </div>
+      <div class="tours-grid">
+        <a class="tour-card" href="chi-tiet-tour.html?tour=sapa-fansipan">
+          <div class="tour-card-image">
+            <img src="https://booking.muongthanh.com/upload_images/images/H%60/dinh-nui-fansipan.jpg" alt="Sa Pa">
+          </div>
+          <div class="tour-card-body">
+            <span class="tour-tag">Trong nước</span>
+            <h3>Sa Pa — Fansipan</h3>
+            <p>Leo Fansipan bằng cáp treo, ngắm ruộng bậc thang và trải nghiệm văn hóa vùng cao.</p>
+            <div class="tour-meta">
+              <span>⏱ 2 ngày 1 đêm</span>
+              <span>👥 8–16 khách</span>
+            </div>
+            <div class="tour-price">Từ 2.490.000₫</div>
+          </div>
+        </a>
+        <a class="tour-card" href="chi-tiet-tour.html?tour=ha-long-tuan-chau">
+          <div class="tour-card-image">
+            <img src="https://images.unsplash.com/photo-1528127269322-539801943592?w=600&q=80" alt="Hạ Long">
+          </div>
+          <div class="tour-card-body">
+            <span class="tour-tag">Trong nước</span>
+            <h3>Hạ Long — Tuần Châu</h3>
+            <p>Du thuyền qua vịnh Hạ Long, kayak, tắm biển và nghỉ dưỡng tại Tuần Châu.</p>
+            <div class="tour-meta">
+              <span>⏱ 3 ngày 2 đêm</span>
+              <span>👥 10–20 khách</span>
+            </div>
+            <div class="tour-price">Từ 3.890.000₫</div>
+          </div>
+        </a>
+        <a class="tour-card" href="chi-tiet-tour.html?tour=phu-quoc-nam-dao">
+          <div class="tour-card-image">
+            <img src="https://pystravel.vn/_next/image?url=https%3A%2F%2Fbooking.pystravel.vn%2Fuploads%2Fposts%2Favatar%2F1746702872.jpg&w=3840&q=75" alt="Phú Quốc">
+          </div>
+          <div class="tour-card-body">
+            <span class="tour-tag">Trong nước</span>
+            <h3>Phú Quốc — Nam Đảo</h3>
+            <p>Biển xanh, resort cao cấp, lặn ngắm san hô và tham quan làng chài.</p>
+            <div class="tour-meta">
+              <span>⏱ 4 ngày 3 đêm</span>
+              <span>👥 6–14 khách</span>
+            </div>
+            <div class="tour-price">Từ 5.990.000₫</div>
+          </div>
+        </a>
+        <a class="tour-card" href="chi-tiet-tour.html?tour=da-nang-hoi-an">
+          <div class="tour-card-image">
+            <img src="https://lh6.googleusercontent.com/proxy/5gjTEen2_a5WDNvjlVtY84zkA_0Z7rWJX0ToeDuP0pnGfX5KqjSKZG3pZ9VrbW2HjgPW3qDAvKNLfTW75Uvo-MaD3DMiJ9JJ2g6r6xOxvMrd4SgPz4AgKejBRi-_med0bp-YthV4gbrdSfeRJ3JarAmRy-Lrl0aqcycXm-0wGSVMkc6THn7E3w" alt="Hội An">
+          </div>
+          <div class="tour-card-body">
+            <span class="tour-tag">Trong nước</span>
+            <h3>Đà Nẵng — Hội An</h3>
+            <p>Phố cổ Hội An, Bà Nà Hills, bãi biển Mỹ Khê và ẩm thực miền Trung.</p>
+            <div class="tour-meta">
+              <span>⏱ 3 ngày 2 đêm</span>
+              <span>👥 8–18 khách</span>
+            </div>
+            <div class="tour-price">Từ 3.290.000₫</div>
+          </div>
+        </a>
+        <a class="tour-card" href="chi-tiet-tour.html?tour=ninh-binh-trang-an">
+          <div class="tour-card-image">
+            <img src="https://cdn.vntrip.vn/cam-nang/wp-content/uploads/2017/06/Trang-an-ninh-binh-1.jpg" alt="Ninh Bình">
+          </div>
+          <div class="tour-card-body">
+            <span class="tour-tag">Trong nước</span>
+            <h3>Ninh Bình — Tràng An</h3>
+            <p>Tham quan Tràng An, Tam Cốc, chùa Bái Đính và hang động huyền bí.</p>
+            <div class="tour-meta">
+              <span>⏱ 2 ngày 1 đêm</span>
+              <span>👥 6–12 khách</span>
+            </div>
+            <div class="tour-price">Từ 1.890.000₫</div>
+          </div>
+        </a>
+        <a class="tour-card" href="chi-tiet-tour.html?tour=siem-reap-angkor">
+          <div class="tour-card-image">
+            <img src="https://datviettour.com.vn/uploads/images/tin-tuc-SEO-NN-chau-a/campuchia/danh-thang/Angkor-Wat-temple-du-lich-siem-reap.jpg" alt="Angkor">
+          </div>
+          <div class="tour-card-body">
+            <span class="tour-tag">Nước ngoài</span>
+            <h3>Campuchia — Siem Reap & Angkor</h3>
+            <p>Angkor Wat, Angkor Thom, Ta Prohm và trải nghiệm văn hóa Khmer.</p>
+            <div class="tour-meta">
+              <span>⏱ 4 ngày 3 đêm</span>
+              <span>👥 10–20 khách</span>
+            </div>
+            <div class="tour-price">Từ 8.990.000₫</div>
+          </div>
+        </a>
+        <a class="tour-card" href="chi-tiet-tour.html?tour=singapore-3n2d">
+          <div class="tour-card-image">
+            <img src="https://mia.vn/media/uploads/blog-du-lich/singapore-noi-tieng-ve-cai-gi-1-1717121337.jpg" alt="Singapore">
+          </div>
+          <div class="tour-card-body">
+            <span class="tour-tag">Nước ngoài</span>
+            <h3>Singapore — Đảo quốc sư tử</h3>
+            <p>Marina Bay, Sentosa, Gardens by the Bay và mua sắm Orchard Road.</p>
+            <div class="tour-meta">
+              <span>⏱ 3 ngày 2 đêm</span>
+              <span>👥 8–16 khách</span>
+            </div>
+            <div class="tour-price">Từ 12.990.000₫</div>
+          </div>
+        </a>
+        <a class="tour-card" href="chi-tiet-tour.html?tour=nhat-ban-tokyo-kyoto">
+          <div class="tour-card-image">
+            <img src="https://res.cloudinary.com/aenetworks/image/upload/c_fill,w_1200,h_630,g_auto/dpr_auto/f_auto/q_auto:eco/v1/gettyimages-1390815938" alt="Tokyo">
+          </div>
+          <div class="tour-card-body">
+            <span class="tour-tag">Nước ngoài</span>
+            <h3>Nhật Bản — Tokyo & Kyoto</h3>
+            <p>Tokyo hiện đại, Kyoto cổ kính, núi Phú Sĩ và ẩm thực Nhật.</p>
+            <div class="tour-meta">
+              <span>⏱ 5 ngày 4 đêm</span>
+              <span>👥 8–14 khách</span>
+            </div>
+            <div class="tour-price">Từ 32.990.000₫</div>
+          </div>
+        </a>
+        <a class="tour-card" href="chi-tiet-tour.html?tour=han-quoc-seoul-jeju">
+          <div class="tour-card-image">
+            <img src="https://nncn.edu.vn/wp-content/uploads/2021/06/article.jpg" alt="Hàn Quốc">
+          </div>
+          <div class="tour-card-body">
+            <span class="tour-tag">Nước ngoài</span>
+            <h3>Hàn Quốc — Seoul & Jeju</h3>
+            <p>Seoul sôi động, đảo Jeju thiên nhiên và trải nghiệm K-pop, ẩm thực Hàn.</p>
+            <div class="tour-meta">
+              <span>⏱ 5 ngày 4 đêm</span>
+              <span>👥 10–18 khách</span>
+            </div>
+            <div class="tour-price">Từ 28.990.000₫</div>
+          </div>
+        </a>
+        <a class="tour-card" href="chi-tiet-tour.html?tour=phap-paris-lyon">
+          <div class="tour-card-image">
+            <img src="https://thanhnienmoi.com/upload/images/top-dia-diem-du-lich-hap-dan-nhat-paris-phap-01.jpg" alt="Paris">
+          </div>
+          <div class="tour-card-body">
+            <span class="tour-tag">Nước ngoài</span>
+            <h3>Pháp — Paris & Lyon</h3>
+            <p>Tháp Eiffel, Louvre, Versailles và ẩm thực Pháp đích thực.</p>
+            <div class="tour-meta">
+              <span>⏱ 6 ngày 5 đêm</span>
+              <span>👥 6–12 khách</span>
+            </div>
+            <div class="tour-price">Từ 52.990.000₫</div>
+          </div>
+        </a>
+      </div>
+    </section>
+
+  </main>
+
+  <footer>
+    <div class="footer-inner">
+      <div class="footer-brand">
+        <a href="index.html" class="logo">DreamTravel</a>
+        <p>Tour du lịch trọn gói — Trải nghiệm đáng nhớ mỗi chuyến đi.</p>
+      </div>
+      <div class="footer-links">
+        <a href="diem-den.html">Điểm đến</a>
+        <a href="dat-tour.html">Đặt tour</a>
+        <a href="chinh-sach.html">Chính sách</a>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      © 2025 DreamTravel. All rights reserved.
+    </div>
+  </footer>
+
+  <script>
+    const header = document.getElementById('header');
+    window.addEventListener('scroll', function() {
+      header.classList.toggle('scrolled', window.scrollY > 80);
+    });
+
+    // Prefill booking from tour/destination query
+    (function() {
+      const params = new URLSearchParams(window.location.search);
+      const tourSlug = params.get('tour') || params.get('diem') || '';
+      const select = document.getElementById('bkTour');
+      const selectedBox = document.getElementById('bkSelected');
+      if (!select || !selectedBox) return;
+
+      if (tourSlug) {
+        for (const opt of Array.from(select.options)) {
+          if (opt.value === tourSlug) {
+            select.value = tourSlug;
+            break;
+          }
+        }
+      }
+
+      function updateSelectedText() {
+        const opt = select.options[select.selectedIndex];
+        if (!opt || !opt.value) {
+          selectedBox.innerHTML = 'Tour đã chọn: <strong>chưa chọn</strong>. Giá sẽ được tư vấn chi tiết theo lịch khởi hành và số lượng khách.';
+          return;
+        }
+        selectedBox.innerHTML = `Tour đã chọn: <strong>${opt.text}</strong>. Giá hiển thị là giá tham khảo, sẽ được báo chính xác khi xác nhận lịch trình.`;
+      }
+
+      select.addEventListener('change', updateSelectedText);
+      updateSelectedText();
+    })();
+  </script>
+</body>
+</html>

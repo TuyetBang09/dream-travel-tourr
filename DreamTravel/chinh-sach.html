@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Chính sách — DreamTravel</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #faf9f6;
+      --surface: #ffffff;
+      --surface-2: #f2f0eb;
+      --accent: #c17f59;
+      --accent-soft: rgba(193, 127, 89, 0.12);
+      --text: #1a1a1a;
+      --text-muted: #5c5c5c;
+      --border: #e5e2dc;
+    }
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body { font-family: 'Outfit', sans-serif; background: var(--bg); color: var(--text); line-height: 1.6; }
+
+    header {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 100;
+      padding: 1rem 2rem;
+      background: rgba(255, 255, 255, 0.9);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+    }
+    .header-inner {
+      max-width: 1280px; margin: 0 auto;
+      display: flex; align-items: center; justify-content: space-between;
+    }
+    .logo {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.5rem;
+      font-weight: 600;
+      color: var(--accent);
+      text-decoration: none;
+    }
+    nav { display: flex; gap: 2rem; }
+    nav a { color: var(--text-muted); text-decoration: none; font-weight: 500; }
+    nav a:hover { color: var(--accent); }
+    .btn {
+      display: inline-block;
+      padding: 0.65rem 1.4rem;
+      border-radius: 8px;
+      font-weight: 500;
+      text-decoration: none;
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+    .btn-outline { border: 1px solid var(--border); color: var(--text); background: transparent; }
+    .btn-outline:hover { border-color: var(--accent); color: var(--accent); }
+    .btn-primary { background: var(--accent); color: #fff; border: 1px solid var(--accent); }
+    .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 8px 24px rgba(193, 127, 89, 0.35); }
+
+    .hero {
+      padding: 7.5rem 2rem 2.5rem;
+      background: linear-gradient(180deg, var(--surface-2) 0%, var(--bg) 100%);
+      text-align: center;
+    }
+    .hero h1 {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(2rem, 4vw, 2.6rem);
+      margin-bottom: 0.4rem;
+    }
+    .hero p {
+      max-width: 620px;
+      margin: 0 auto;
+      color: var(--text-muted);
+      font-size: 1rem;
+    }
+
+    main {
+      max-width: 980px;
+      margin: 0 auto;
+      padding: 3rem 2rem 4rem;
+    }
+    .section {
+      background: var(--surface);
+      border-radius: 20px;
+      border: 1px solid var(--border);
+      padding: 1.75rem 1.75rem 1.5rem;
+      box-shadow: 0 10px 40px rgba(0,0,0,0.04);
+      margin-bottom: 1.5rem;
+    }
+    .section h2 {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.35rem;
+      margin-bottom: 0.75rem;
+    }
+    .section p {
+      color: var(--text-muted);
+      font-size: 0.95rem;
+      margin-bottom: 0.75rem;
+    }
+    .section ul {
+      padding-left: 1.1rem;
+      color: var(--text-muted);
+      font-size: 0.95rem;
+    }
+    .section li + li {
+      margin-top: 0.35rem;
+    }
+
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 3rem 2rem 2rem;
+      max-width: 1280px;
+      margin: 0 auto;
+      background: var(--surface);
+      margin-top: 1rem;
+    }
+    .footer-inner { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 2rem; margin-bottom: 2rem; }
+    .footer-brand p { color: var(--text-muted); font-size: 0.9rem; }
+    .footer-links { display: flex; gap: 2rem; }
+    .footer-links a { color: var(--text-muted); text-decoration: none; font-size: 0.95rem; }
+    .footer-links a:hover { color: var(--accent); }
+    .footer-bottom { padding-top: 1.5rem; border-top: 1px solid var(--border); color: var(--text-muted); font-size: 0.85rem; text-align: center; }
+
+    @media (max-width: 768px) {
+      nav { display: none; }
+      .hero { padding-top: 6.5rem; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="header-inner">
+      <a href="index.html" class="logo">DreamTravel</a>
+      <nav>
+        <a href="index.html#tours">Tour</a>
+        <a href="diem-den.html">Điểm đến</a>
+        <a href="dat-tour.html">Đặt tour</a>
+        <a href="lien-he.html#contact">Thông tin liên hệ</a>
+      </nav>
+      <div>
+        <a href="dat-tour.html" class="btn btn-outline">Liên hệ</a>
+        <a href="index.html#tours" class="btn btn-primary">Xem tour</a>
+      </div>
+    </div>
+  </header>
+
+  <div class="hero">
+    <h1>Chính sách DreamTravel</h1>
+    <p>Các điều khoản và chính sách dưới đây nhằm bảo vệ quyền lợi của khách hàng và đảm bảo trải nghiệm du lịch an toàn, minh bạch.</p>
+  </div>
+
+  <main>
+    <section class="section">
+      <h2>1. Chính sách giá & thanh toán</h2>
+      <p>Giá tour được niêm yết trên website là giá tham khảo, có thể thay đổi tùy theo thời điểm khởi hành, số lượng khách và tình trạng vé/dịch vụ.</p>
+      <ul>
+        <li><strong>Giá bao gồm:</strong> dịch vụ vận chuyển theo chương trình, lưu trú (khách sạn hoặc homestay), ăn uống theo lịch trình, vé tham quan, hướng dẫn viên và bảo hiểm du lịch (nếu có ghi rõ).</li>
+        <li><strong>Giá không bao gồm:</strong> chi tiêu cá nhân, đồ uống ngoài thực đơn, chi phí làm hộ chiếu/visa, phụ thu phòng đơn, phụ thu lễ Tết, tip cho HDV/tài xế (nếu không ghi rõ).</li>
+        <li><strong>Đặt cọc & thanh toán:</strong> khách hàng đặt cọc một phần giá tour khi đăng ký; phần còn lại thanh toán trước ngày khởi hành theo thông báo từ DreamTravel.</li>
+        <li><strong>Hình thức thanh toán:</strong> chuyển khoản ngân hàng hoặc tiền mặt tại văn phòng DreamTravel; thông tin tài khoản sẽ được cung cấp khi xác nhận tour.</li>
+      </ul>
+    </section>
+
+    <section class="section">
+      <h2>2. Chính sách hủy / đổi tour</h2>
+      <p>Trường hợp khách hàng cần hủy hoặc thay đổi tour, DreamTravel sẽ hỗ trợ trong khả năng cho phép của nhà cung cấp dịch vụ (hàng không, khách sạn...). Phí hủy có thể phát sinh.</p>
+      <ul>
+        <li><strong>Khách hủy tour:</strong> phí hủy phụ thuộc vào thời điểm thông báo so với ngày khởi hành, nội dung chi tiết sẽ được ghi rõ trong từng chương trình hoặc hợp đồng.</li>
+        <li><strong>Đổi ngày, đổi tên khách:</strong> được xem xét tùy theo điều kiện vé máy bay, phòng khách sạn và các dịch vụ liên quan; có thể phát sinh phí đổi theo quy định của nhà cung cấp.</li>
+        <li><strong>DreamTravel hủy tour:</strong> trong trường hợp bất khả kháng (thiên tai, dịch bệnh, chiến tranh, máy bay/hãng vận chuyển ngừng khai thác...) hoặc số lượng khách không đủ, DreamTravel sẽ thông báo sớm nhất có thể và hoàn lại các khoản đã thanh toán hoặc đề xuất chuyển sang tour khác nếu khách đồng ý.</li>
+      </ul>
+    </section>
+
+    <section class="section">
+      <h2>3. Chính sách cho trẻ em & người cao tuổi</h2>
+      <p>DreamTravel khuyến khích khách hàng cung cấp đầy đủ thông tin về độ tuổi, tình trạng sức khỏe để tư vấn chương trình phù hợp.</p>
+      <ul>
+        <li><strong>Trẻ em:</strong> giá tour trẻ em sẽ được thông báo cụ thể cho từng chương trình (thường tính theo % giá người lớn và phụ thuộc vào việc dùng chung/riêng giường, vé máy bay, vé tàu...).</li>
+        <li><strong>Em bé:</strong> dưới một độ tuổi nhất định (ví dụ dưới 2 tuổi) thường không có ghế riêng trên máy bay/tàu và sẽ tính phí dịch vụ theo quy định của hãng vận chuyển.</li>
+        <li><strong>Người cao tuổi / khách có bệnh nền:</strong> nên tham khảo ý kiến bác sĩ trước khi tham gia các tour có hoạt động cường độ cao (leo núi, trekking, lặn biển...). DreamTravel có quyền từ chối phục vụ nếu nhận thấy chương trình không phù hợp với tình trạng sức khỏe của khách.</li>
+      </ul>
+    </section>
+
+    <section class="section">
+      <h2>4. Chính sách bảo hiểm & an toàn</h2>
+      <p>An toàn của khách hàng là ưu tiên hàng đầu của DreamTravel. Một số chương trình có bao gồm bảo hiểm du lịch với mức quyền lợi nhất định.</p>
+      <ul>
+        <li><strong>Bảo hiểm du lịch:</strong> nếu tour có bao gồm bảo hiểm, mức trách nhiệm và quyền lợi cụ thể sẽ được ghi rõ trong chương trình; khách cần đọc kỹ trước khi tham gia.</li>
+        <li><strong>Tuân thủ hướng dẫn:</strong> khách hàng có trách nhiệm tuân thủ hướng dẫn của HDV và các quy định an toàn tại điểm đến (biển, núi, phương tiện di chuyển...).</li>
+        <li><strong>Tài sản cá nhân:</strong> khách tự bảo quản tài sản cá nhân (tiền, điện thoại, hộ chiếu...). DreamTravel không chịu trách nhiệm với các mất mát ngoài tầm kiểm soát.</li>
+      </ul>
+    </section>
+
+    <section class="section">
+      <h2>5. Bảo mật thông tin & điều khoản sử dụng</h2>
+      <p>DreamTravel tôn trọng và bảo vệ thông tin cá nhân của khách hàng, đồng thời nỗ lực cung cấp thông tin chương trình chính xác và cập nhật.</p>
+      <ul>
+        <li><strong>Bảo mật thông tin:</strong> các thông tin do khách cung cấp (họ tên, số điện thoại, email...) chỉ được sử dụng cho mục đích tư vấn và đặt tour, không chia sẻ cho bên thứ ba ngoài các đơn vị cung ứng dịch vụ liên quan (hãng hàng không, khách sạn...).</li>
+        <li><strong>Thông tin trên website:</strong> hình ảnh, lịch trình, giá tour trên website mang tính chất tham khảo và có thể thay đổi tùy thời điểm; chương trình chính thức sẽ được xác nhận qua email/hợp đồng.</li>
+        <li><strong>Bản quyền nội dung:</strong> khách hàng không được tự ý sao chép, sử dụng hình ảnh/nội dung website của DreamTravel cho mục đích thương mại nếu chưa được chấp thuận bằng văn bản.</li>
+      </ul>
+    </section>
+
+    <section class="section">
+      <h2>6. Khiếu nại & hoàn tiền</h2>
+      <p>DreamTravel luôn mong muốn nhận được phản hồi để cải thiện chất lượng dịch vụ.</p>
+      <ul>
+        <li><strong>Gửi khiếu nại:</strong> trong thời hạn nhất định sau khi kết thúc tour (ví dụ 7 ngày), khách có thể gửi khiếu nại qua email hoặc hotline kèm thông tin chi tiết và bằng chứng liên quan.</li>
+        <li><strong>Thời gian xử lý:</strong> DreamTravel sẽ phản hồi và đưa ra hướng xử lý phù hợp trong thời gian hợp lý, tùy thuộc vào tính chất sự việc.</li>
+        <li><strong>Hoàn tiền:</strong> nếu có thỏa thuận hoàn tiền, khoản hoàn sẽ được thực hiện theo phương thức khách đã thanh toán ban đầu (chuyển khoản/tiền mặt) sau khi các chi phí liên quan được đối soát với nhà cung cấp.</li>
+      </ul>
+    </section>
+  </main>
+
+  <footer>
+    <div class="footer-inner">
+      <div class="footer-brand">
+        <a href="index.html" class="logo">DreamTravel</a>
+        <p>Tour du lịch trọn gói — Trải nghiệm đáng nhớ mỗi chuyến đi.</p>
+      </div>
+      <div class="footer-links">
+        <a href="index.html#tours">Tour</a>
+        <a href="diem-den.html">Điểm đến</a>
+        <a href="dat-tour.html">Đặt tour</a>
+        <a href="chinh-sach.html">Chính sách</a>
+      </div>
+    </div>
+    <div class="footer-bottom">© 2025 DreamTravel. All rights reserved.</div>
+  </footer>
+</body>
+</html>
+

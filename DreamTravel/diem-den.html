@@ -1,0 +1,911 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Điểm đến — DreamTravel</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #faf9f6;
+      --surface: #ffffff;
+      --surface-2: #f2f0eb;
+      --accent: #c17f59;
+      --accent-soft: rgba(193, 127, 89, 0.12);
+      --text: #1a1a1a;
+      --text-muted: #5c5c5c;
+      --border: #e5e2dc;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Outfit', sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
+
+    header {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 100;
+      padding: 1rem 2rem;
+      background: rgba(255, 255, 255, 0.85);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid transparent;
+      transition: border-color 0.3s, box-shadow 0.3s;
+    }
+    header.scrolled {
+      border-color: var(--border);
+      box-shadow: 0 2px 20px rgba(0,0,0,0.06);
+    }
+    .header-inner {
+      max-width: 1280px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .logo {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.5rem;
+      font-weight: 600;
+      color: var(--accent);
+      text-decoration: none;
+    }
+    nav {
+      display: flex;
+      gap: 2rem;
+    }
+    nav a {
+      color: var(--text-muted);
+      text-decoration: none;
+      font-weight: 500;
+      transition: color 0.2s;
+    }
+    nav a:hover, nav a.active {
+      color: var(--accent);
+    }
+    .btn {
+      display: inline-block;
+      padding: 0.65rem 1.4rem;
+      border-radius: 8px;
+      font-weight: 500;
+      text-decoration: none;
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+    .btn-outline {
+      border: 1px solid var(--border);
+      color: var(--text);
+    }
+    .btn-outline:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+    .btn-primary {
+      background: var(--accent);
+      color: #fff;
+    }
+    .btn-primary:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 24px rgba(193, 127, 89, 0.35);
+    }
+
+    .page-hero {
+      padding: 8rem 2rem 4rem;
+      text-align: center;
+      background: linear-gradient(180deg, var(--surface-2) 0%, var(--bg) 100%);
+    }
+    .page-hero h1 {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(2rem, 4vw, 2.8rem);
+      font-weight: 600;
+      margin-bottom: 0.5rem;
+    }
+    .page-hero p {
+      color: var(--text-muted);
+      font-size: 1.1rem;
+      max-width: 560px;
+      margin: 0 auto;
+    }
+
+    .search-wrap {
+      max-width: 820px;
+      margin: 1.5rem auto 0;
+      display: grid;
+      gap: 0.75rem;
+      padding: 0 0.5rem;
+    }
+    .search-row {
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 0.75rem;
+      align-items: center;
+    }
+    .search-input {
+      width: 100%;
+      padding: 0.95rem 1.05rem;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: rgba(255,255,255,0.8);
+      color: var(--text);
+      outline: none;
+      font-size: 1rem;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.04);
+    }
+    .search-input:focus {
+      border-color: rgba(193, 127, 89, 0.55);
+      box-shadow: 0 12px 34px rgba(193, 127, 89, 0.14);
+    }
+    .search-actions {
+      display: flex;
+      gap: 0.6rem;
+      flex-wrap: wrap;
+      justify-content: flex-end;
+    }
+    .search-note {
+      display: flex;
+      justify-content: space-between;
+      gap: 1rem;
+      color: var(--text-muted);
+      font-size: 0.95rem;
+      align-items: center;
+    }
+    .search-empty {
+      display: none;
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 1.5rem 2rem 0;
+      color: var(--text-muted);
+      text-align: center;
+    }
+
+    section {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 3rem 2rem 5rem;
+    }
+    .section-header {
+      text-align: center;
+      margin-bottom: 2.5rem;
+    }
+    .section-header h2 {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(1.5rem, 3vw, 2rem);
+      font-weight: 600;
+      margin-bottom: 0.5rem;
+    }
+    .section-header p {
+      color: var(--text-muted);
+      font-size: 1rem;
+    }
+
+    .destinations-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+      gap: 1.5rem;
+    }
+    .dest-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      overflow: hidden;
+      transition: transform 0.25s, border-color 0.25s, box-shadow 0.25s;
+      text-decoration: none;
+      color: inherit;
+      display: block;
+    }
+    .dest-card:hover {
+      transform: translateY(-6px);
+      border-color: var(--accent);
+      box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
+    }
+    .dest-card-image {
+      height: 200px;
+      overflow: hidden;
+      background: var(--surface-2);
+    }
+    .dest-card-image img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.4s;
+    }
+    .dest-card:hover .dest-card-image img {
+      transform: scale(1.08);
+    }
+    .dest-card-body {
+      padding: 1.4rem 1.45rem 1.4rem;
+    }
+    .dest-card-body h3 {
+      font-size: 1.05rem;
+      font-weight: 600;
+      margin-bottom: 0.4rem;
+    }
+    .dest-card-body p {
+      color: var(--text-muted);
+      font-size: 0.9rem;
+      margin-bottom: 0.6rem;
+      line-height: 1.5;
+    }
+    .dest-tag-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.5rem;
+      margin-bottom: 0.4rem;
+      font-size: 0.8rem;
+    }
+    .dest-tag {
+      padding: 0.2rem 0.6rem;
+      border-radius: 999px;
+      background: var(--accent-soft);
+      color: var(--accent);
+      font-weight: 600;
+      font-size: 0.78rem;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+    .dest-region {
+      color: var(--text-muted);
+      font-size: 0.82rem;
+    }
+    .dest-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+      font-size: 0.82rem;
+      color: var(--text-muted);
+      margin-top: 0.4rem;
+    }
+    .dest-meta strong {
+      color: var(--accent);
+      font-weight: 600;
+    }
+
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 3rem 2rem 2rem;
+      max-width: 1280px;
+      margin: 0 auto;
+      background: var(--surface);
+    }
+    .footer-inner {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 2rem;
+      margin-bottom: 2rem;
+    }
+    .footer-brand .logo {
+      display: block;
+      margin-bottom: 0.5rem;
+    }
+    .footer-brand p {
+      color: var(--text-muted);
+      font-size: 0.9rem;
+    }
+    .footer-links {
+      display: flex;
+      gap: 2rem;
+    }
+    .footer-links a {
+      color: var(--text-muted);
+      text-decoration: none;
+      font-size: 0.95rem;
+    }
+    .footer-links a:hover {
+      color: var(--accent);
+    }
+    .footer-bottom {
+      padding-top: 1.5rem;
+      border-top: 1px solid var(--border);
+      color: var(--text-muted);
+      font-size: 0.85rem;
+      text-align: center;
+    }
+
+    @media (max-width: 768px) {
+      nav {
+        display: none;
+      }
+      .page-hero {
+        padding-top: 6rem;
+      }
+      .footer-inner {
+        flex-direction: column;
+        text-align: center;
+      }
+      .footer-links {
+        justify-content: center;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header id="header">
+    <div class="header-inner">
+      <a href="index.html" class="logo">DreamTravel</a>
+      <nav>
+        <a href="index.html#tours">Tour</a>
+        <a href="diem-den.html" class="active">Điểm đến</a>
+        <a href="dat-tour.html">Đặt tour</a>
+        <a href="lien-he.html#contact">Thông tin liên hệ</a>
+      </nav>
+      <div>
+        <a href="#" class="btn btn-outline">Đăng nhập</a>
+        <a href="index.html#tours" class="btn btn-primary">Xem tour</a>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <div class="page-hero">
+      <h1>Điểm đến phổ biến</h1>
+      <p>Khám phá Việt Nam và châu Á với các tour được thiết kế riêng cho từng vùng đất.</p>
+      <div class="search-wrap" aria-label="Tìm kiếm điểm đến">
+        <div class="search-row">
+          <input id="destinationSearch" class="search-input" type="search" placeholder="Tìm địa điểm (VD: Ninh Bình, Singapore, Úc...), vùng/quốc gia, hoặc giá/thời gian..." autocomplete="off">
+          <div class="search-actions">
+            <button id="clearSearch" class="btn btn-outline" type="button">Xóa</button>
+          </div>
+        </div>
+        <div class="search-note">
+          <span id="searchCount">Đang hiển thị tất cả điểm đến.</span>
+          <span>Gợi ý: gõ “3 ngày 2 đêm”, “Từ 2.490.000₫”, “Quảng Ninh”...</span>
+        </div>
+      </div>
+    </div>
+
+    <div id="searchEmpty" class="search-empty">
+      Không tìm thấy địa điểm phù hợp. Hãy thử từ khóa khác.
+    </div>
+
+    <section>
+      <div class="section-header">
+        <h2>Trong nước</h2>
+        <p>Những địa danh không thể bỏ lỡ trên dải đất hình chữ S</p>
+      </div>
+      <div class="destinations-grid">
+        <a href="chi-tiet-diem-den.html?diem=sa-pa" class="dest-card">
+          <div class="dest-card-image">
+            <img src="https://images.unsplash.com/photo-1552465011-b4e21bf6e79a?w=600&q=80" alt="Sa Pa">
+          </div>
+          <div class="dest-card-body">
+            <div class="dest-tag-row">
+              <span class="dest-tag">Trong nước</span>
+              <span class="dest-region">Lào Cai</span>
+            </div>
+            <h3>Sa Pa</h3>
+            <div class="dest-meta">
+              <span><strong>Từ 2.490.000₫</strong></span>
+              <span>2 ngày 1 đêm</span>
+            </div>
+          </div>
+        </a>
+        <a href="chi-tiet-diem-den.html?diem=ha-long" class="dest-card">
+          <div class="dest-card-image">
+            <img src="https://images.unsplash.com/photo-1528127269322-539801943592?w=600&q=80" alt="Vịnh Hạ Long">
+          </div>
+          <div class="dest-card-body">
+            <div class="dest-tag-row">
+              <span class="dest-tag">Trong nước</span>
+              <span class="dest-region">Quảng Ninh</span>
+            </div>
+            <h3>Vịnh Hạ Long</h3>
+            <div class="dest-meta">
+              <span><strong>Từ 3.890.000₫</strong></span>
+              <span>3 ngày 2 đêm</span>
+            </div>
+          </div>
+        </a>
+        <a href="chi-tiet-diem-den.html?diem=da-nang-hoi-an" class="dest-card">
+          <div class="dest-card-image">
+            <img src="https://images.unsplash.com/photo-1528181304800-259b08848526?w=600&q=80" alt="Đà Nẵng — Hội An">
+          </div>
+          <div class="dest-card-body">
+            <div class="dest-tag-row">
+              <span class="dest-tag">Trong nước</span>
+              <span class="dest-region">Quảng Nam</span>
+            </div>
+            <h3>Đà Nẵng — Hội An</h3>
+            <div class="dest-meta">
+              <span><strong>Từ 3.290.000₫</strong></span>
+              <span>3 ngày 2 đêm</span>
+            </div>
+          </div>
+        </a>
+        <a href="chi-tiet-diem-den.html?diem=ninh-binh" class="dest-card">
+          <div class="dest-card-image">
+            <img src="https://images.unsplash.com/photo-1596422846548-75d34b0c2b70?w=600&q=80" alt="Ninh Bình — Tràng An">
+          </div>
+          <div class="dest-card-body">
+            <div class="dest-tag-row">
+              <span class="dest-tag">Trong nước</span>
+              <span class="dest-region">Ninh Bình</span>
+            </div>
+            <h3>Ninh Bình — Tràng An</h3>
+            <div class="dest-meta">
+              <span><strong>Từ 1.890.000₫</strong></span>
+              <span>2 ngày 1 đêm</span>
+            </div>
+          </div>
+        </a>
+        <a href="chi-tiet-diem-den.html?diem=nha-trang" class="dest-card">
+          <div class="dest-card-image">
+            <img src="https://images.unsplash.com/photo-1559827260-dc66d43bef33?w=600&q=80" alt="Nha Trang">
+          </div>
+          <div class="dest-card-body">
+            <div class="dest-tag-row">
+              <span class="dest-tag">Trong nước</span>
+              <span class="dest-region">Khánh Hòa</span>
+            </div>
+            <h3>Nha Trang</h3>
+            <div class="dest-meta">
+              <span><strong>Từ 4.590.000₫</strong></span>
+              <span>4 ngày 3 đêm</span>
+            </div>
+          </div>
+        </a>
+        <a href="chi-tiet-diem-den.html?diem=phu-quoc" class="dest-card">
+          <div class="dest-card-image">
+            <img src="https://images.unsplash.com/photo-1544551763-46a013bb70d5?w=600&q=80" alt="Phú Quốc">
+          </div>
+          <div class="dest-card-body">
+            <div class="dest-tag-row">
+              <span class="dest-tag">Trong nước</span>
+              <span class="dest-region">Kiên Giang</span>
+            </div>
+            <h3>Phú Quốc</h3>
+            <div class="dest-meta">
+              <span><strong>Từ 5.990.000₫</strong></span>
+              <span>4 ngày 3 đêm</span>
+            </div>
+          </div>
+        </a>
+        <a href="chi-tiet-diem-den.html?diem=da-lat" class="dest-card">
+          <div class="dest-card-image">
+            <img src="https://images.unsplash.com/photo-1506905925346-21bda4d32df4?w=600&q=80" alt="Đà Lạt">
+          </div>
+          <div class="dest-card-body">
+            <div class="dest-tag-row">
+              <span class="dest-tag">Trong nước</span>
+              <span class="dest-region">Lâm Đồng</span>
+            </div>
+            <h3>Đà Lạt</h3>
+            <div class="dest-meta">
+              <span><strong>Từ 2.990.000₫</strong></span>
+              <span>3 ngày 2 đêm</span>
+            </div>
+          </div>
+        </a>
+        <a href="chi-tiet-diem-den.html?diem=hue" class="dest-card">
+          <div class="dest-card-image">
+            <img src="https://images.unsplash.com/photo-1528181304800-259b08848526?w=600&q=80" alt="Huế">
+          </div>
+          <div class="dest-card-body">
+            <div class="dest-tag-row">
+              <span class="dest-tag">Trong nước</span>
+              <span class="dest-region">Thừa Thiên Huế</span>
+            </div>
+            <h3>Huế</h3>
+            <div class="dest-meta">
+              <span><strong>Từ 3.490.000₫</strong></span>
+              <span>3 ngày 2 đêm</span>
+            </div>
+          </div>
+        </a>
+        <a href="chi-tiet-diem-den.html?diem=quy-nhon" class="dest-card">
+          <div class="dest-card-image">
+            <img src="https://images.unsplash.com/photo-1559827260-dc66d43bef33?w=600&q=80" alt="Quy Nhơn">
+          </div>
+          <div class="dest-card-body">
+            <div class="dest-tag-row">
+              <span class="dest-tag">Trong nước</span>
+              <span class="dest-region">Bình Định</span>
+            </div>
+            <h3>Quy Nhơn</h3>
+            <div class="dest-meta">
+              <span><strong>Từ 3.790.000₫</strong></span>
+              <span>3 ngày 2 đêm</span>
+            </div>
+          </div>
+        </a>
+        <a href="chi-tiet-diem-den.html?diem=con-dao" class="dest-card">
+          <div class="dest-card-image">
+            <img src="https://images.unsplash.com/photo-1544551763-46a013bb70d5?w=600&q=80" alt="Côn Đảo">
+          </div>
+          <div class="dest-card-body">
+            <div class="dest-tag-row">
+              <span class="dest-tag">Trong nước</span>
+              <span class="dest-region">Bà Rịa - Vũng Tàu</span>
+            </div>
+            <h3>Côn Đảo</h3>
+            <div class="dest-meta">
+              <span><strong>Từ 6.990.000₫</strong></span>
+              <span>4 ngày 3 đêm</span>
+            </div>
+          </div>
+        </a>
+        <a href="chi-tiet-diem-den.html?diem=mui-ne" class="dest-card">
+          <div class="dest-card-image">
+            <img src="https://images.unsplash.com/photo-1507525428034-b723cf961d3e?w=600&q=80" alt="Mũi Né">
+          </div>
+          <div class="dest-card-body">
+            <div class="dest-tag-row">
+              <span class="dest-tag">Trong nước</span>
+              <span class="dest-region">Bình Thuận</span>
+            </div>
+            <h3>Mũi Né</h3>
+            <div class="dest-meta">
+              <span><strong>Từ 2.890.000₫</strong></span>
+              <span>3 ngày 2 đêm</span>
+            </div>
+          </div>
+        </a>
+        <a href="chi-tiet-diem-den.html?diem=ha-giang" class="dest-card">
+          <div class="dest-card-image">
+            <img src="https://images.unsplash.com/photo-1552465011-b4e21bf6e79a?w=600&q=80" alt="Hà Giang">
+          </div>
+          <div class="dest-card-body">
+            <div class="dest-tag-row">
+              <span class="dest-tag">Trong nước</span>
+              <span class="dest-region">Hà Giang</span>
+            </div>
+            <h3>Hà Giang</h3>
+            <div class="dest-meta">
+              <span><strong>Từ 3.690.000₫</strong></span>
+              <span>4 ngày 3 đêm</span>
+            </div>
+          </div>
+        </a>
+        <a href="chi-tiet-diem-den.html?diem=cao-bang" class="dest-card">
+          <div class="dest-card-image">
+            <img src="https://images.unsplash.com/photo-1596422846548-75d34b0c2b70?w=600&q=80" alt="Cao Bằng">
+          </div>
+          <div class="dest-card-body">
+            <div class="dest-tag-row">
+              <span class="dest-tag">Trong nước</span>
+              <span class="dest-region">Cao Bằng</span>
+            </div>
+            <h3>Cao Bằng</h3>
+            <div class="dest-meta">
+              <span><strong>Từ 2.790.000₫</strong></span>
+              <span>3 ngày 2 đêm</span>
+            </div>
+          </div>
+        </a>
+        <a href="chi-tiet-diem-den.html?diem=can-tho" class="dest-card">
+          <div class="dest-card-image">
+            <img src="https://images.unsplash.com/photo-1559827260-dc66d43bef33?w=600&q=80" alt="Cần Thơ">
+          </div>
+          <div class="dest-card-body">
+            <div class="dest-tag-row">
+              <span class="dest-tag">Trong nước</span>
+              <span class="dest-region">Đồng bằng sông Cửu Long</span>
+            </div>
+            <h3>Cần Thơ — Miền Tây</h3>
+            <div class="dest-meta">
+              <span><strong>Từ 2.190.000₫</strong></span>
+              <span>2 ngày 1 đêm</span>
+            </div>
+          </div>
+        </a>
+      </div>
+    </section>
+
+    <section style="padding-top: 0;">
+      <div class="section-header">
+        <h2>Quốc tế</h2>
+        <p>Điểm đến nổi tiếng châu Á và thế giới</p>
+      </div>
+      <div class="destinations-grid">
+        <a href="chi-tiet-diem-den.html?diem=campuchia-angkor" class="dest-card">
+          <div class="dest-card-image">
+            <img src="https://images.unsplash.com/photo-1589829545856-d10d557cf95f?w=600&q=80" alt="Campuchia — Angkor">
+          </div>
+          <div class="dest-card-body">
+            <div class="dest-tag-row">
+              <span class="dest-tag">Quốc tế</span>
+              <span class="dest-region">Campuchia</span>
+            </div>
+            <h3>Campuchia — Angkor</h3>
+            <div class="dest-meta">
+              <span><strong>Từ 8.990.000₫</strong></span>
+              <span>4 ngày 3 đêm</span>
+            </div>
+          </div>
+        </a>
+        <a href="chi-tiet-diem-den.html?diem=singapore" class="dest-card">
+          <div class="dest-card-image">
+            <img src="https://images.unsplash.com/photo-1525625293386-3f8f99389edd?w=600&q=80" alt="Singapore">
+          </div>
+          <div class="dest-card-body">
+            <div class="dest-tag-row">
+              <span class="dest-tag">Quốc tế</span>
+              <span class="dest-region">Singapore</span>
+            </div>
+            <h3>Singapore</h3>
+            <div class="dest-meta">
+              <span><strong>Từ 12.990.000₫</strong></span>
+              <span>3 ngày 2 đêm</span>
+            </div>
+          </div>
+        </a>
+        <a href="chi-tiet-diem-den.html?diem=tokyo-kyoto" class="dest-card">
+          <div class="dest-card-image">
+            <img src="https://images.unsplash.com/photo-1493976040374-85c8e12f0c0e?w=600&q=80" alt="Tokyo — Kyoto">
+          </div>
+          <div class="dest-card-body">
+            <div class="dest-tag-row">
+              <span class="dest-tag">Quốc tế</span>
+              <span class="dest-region">Nhật Bản</span>
+            </div>
+            <h3>Tokyo — Kyoto</h3>
+            <div class="dest-meta">
+              <span><strong>Từ 32.990.000₫</strong></span>
+              <span>5 ngày 4 đêm</span>
+            </div>
+          </div>
+        </a>
+        <a href="chi-tiet-diem-den.html?diem=seoul-jeju" class="dest-card">
+          <div class="dest-card-image">
+            <img src="https://images.unsplash.com/photo-1538485399081-7191377e8241?w=600&q=80" alt="Seoul — Jeju">
+          </div>
+          <div class="dest-card-body">
+            <div class="dest-tag-row">
+              <span class="dest-tag">Quốc tế</span>
+              <span class="dest-region">Hàn Quốc</span>
+            </div>
+            <h3>Seoul — Jeju</h3>
+            <div class="dest-meta">
+              <span><strong>Từ 28.990.000₫</strong></span>
+              <span>5 ngày 4 đêm</span>
+            </div>
+          </div>
+        </a>
+        <a href="chi-tiet-diem-den.html?diem=bangkok-phuket" class="dest-card">
+          <div class="dest-card-image">
+            <img src="https://images.unsplash.com/photo-1508009603885-50cf7c579365?w=600&q=80" alt="Bangkok — Phuket">
+          </div>
+          <div class="dest-card-body">
+            <div class="dest-tag-row">
+              <span class="dest-tag">Quốc tế</span>
+              <span class="dest-region">Thái Lan</span>
+            </div>
+            <h3>Bangkok — Phuket</h3>
+            <div class="dest-meta">
+              <span><strong>Từ 15.990.000₫</strong></span>
+              <span>5 ngày 4 đêm</span>
+            </div>
+          </div>
+        </a>
+        <a href="chi-tiet-diem-den.html?diem=paris-lyon" class="dest-card">
+          <div class="dest-card-image">
+            <img src="https://images.unsplash.com/photo-1502602898657-3e91760cbb34?w=600&q=80" alt="Paris — Lyon">
+          </div>
+          <div class="dest-card-body">
+            <div class="dest-tag-row">
+              <span class="dest-tag">Quốc tế</span>
+              <span class="dest-region">Pháp</span>
+            </div>
+            <h3>Paris — Lyon</h3>
+            <div class="dest-meta">
+              <span><strong>Từ 52.990.000₫</strong></span>
+              <span>6 ngày 5 đêm</span>
+            </div>
+          </div>
+        </a>
+        <a href="chi-tiet-diem-den.html?diem=dai-loan" class="dest-card">
+          <div class="dest-card-image">
+            <img src="https://images.unsplash.com/photo-1493976040374-85c8e12f0c0e?w=600&q=80" alt="Đài Loan">
+          </div>
+          <div class="dest-card-body">
+            <div class="dest-tag-row">
+              <span class="dest-tag">Quốc tế</span>
+              <span class="dest-region">Đài Loan</span>
+            </div>
+            <h3>Đài Loan</h3>
+            <div class="dest-meta">
+              <span><strong>Từ 18.990.000₫</strong></span>
+              <span>5 ngày 4 đêm</span>
+            </div>
+          </div>
+        </a>
+        <a href="chi-tiet-diem-den.html?diem=malaysia" class="dest-card">
+          <div class="dest-card-image">
+            <img src="https://images.unsplash.com/photo-1596422846548-75d34b0c2b70?w=600&q=80" alt="Malaysia">
+          </div>
+          <div class="dest-card-body">
+            <div class="dest-tag-row">
+              <span class="dest-tag">Quốc tế</span>
+              <span class="dest-region">Malaysia</span>
+            </div>
+            <h3>Malaysia</h3>
+            <div class="dest-meta">
+              <span><strong>Từ 14.990.000₫</strong></span>
+              <span>4 ngày 3 đêm</span>
+            </div>
+          </div>
+        </a>
+        <a href="chi-tiet-diem-den.html?diem=bali" class="dest-card">
+          <div class="dest-card-image">
+            <img src="https://images.unsplash.com/photo-1537996194471-e657df975ab4?w=600&q=80" alt="Bali">
+          </div>
+          <div class="dest-card-body">
+            <div class="dest-tag-row">
+              <span class="dest-tag">Quốc tế</span>
+              <span class="dest-region">Indonesia</span>
+            </div>
+            <h3>Bali</h3>
+            <div class="dest-meta">
+              <span><strong>Từ 22.990.000₫</strong></span>
+              <span>5 ngày 4 đêm</span>
+            </div>
+          </div>
+        </a>
+        <a href="chi-tiet-diem-den.html?diem=uc" class="dest-card">
+          <div class="dest-card-image">
+            <img src="https://images.unsplash.com/photo-1523482580671-f2161051856f?w=600&q=80" alt="Úc">
+          </div>
+          <div class="dest-card-body">
+            <div class="dest-tag-row">
+              <span class="dest-tag">Quốc tế</span>
+              <span class="dest-region">Úc</span>
+            </div>
+            <h3>Úc</h3>
+            <div class="dest-meta">
+              <span><strong>Từ 45.990.000₫</strong></span>
+              <span>6 ngày 5 đêm</span>
+            </div>
+          </div>
+        </a>
+        <a href="chi-tiet-diem-den.html?diem=dubai" class="dest-card">
+          <div class="dest-card-image">
+            <img src="https://images.unsplash.com/photo-1512453979798-5ea266f8880c?w=600&q=80" alt="Dubai">
+          </div>
+          <div class="dest-card-body">
+            <div class="dest-tag-row">
+              <span class="dest-tag">Quốc tế</span>
+              <span class="dest-region">UAE</span>
+            </div>
+            <h3>Dubai</h3>
+            <div class="dest-meta">
+              <span><strong>Từ 38.990.000₫</strong></span>
+              <span>5 ngày 4 đêm</span>
+            </div>
+          </div>
+        </a>
+        <a href="chi-tiet-diem-den.html?diem=y" class="dest-card">
+          <div class="dest-card-image">
+            <img src="https://images.unsplash.com/photo-1515542622106-78bda8ba0e5b?w=600&q=80" alt="Ý">
+          </div>
+          <div class="dest-card-body">
+            <div class="dest-tag-row">
+              <span class="dest-tag">Quốc tế</span>
+              <span class="dest-region">Ý</span>
+            </div>
+            <h3>Ý — Rome, Florence, Venice</h3>
+            <div class="dest-meta">
+              <span><strong>Từ 48.990.000₫</strong></span>
+              <span>7 ngày 6 đêm</span>
+            </div>
+          </div>
+        </a>
+        <a href="chi-tiet-diem-den.html?diem=thuy-si" class="dest-card">
+          <div class="dest-card-image">
+            <img src="https://images.unsplash.com/photo-1530122037265-a5f1f91d3b99?w=600&q=80" alt="Thụy Sĩ">
+          </div>
+          <div class="dest-card-body">
+            <div class="dest-tag-row">
+              <span class="dest-tag">Quốc tế</span>
+              <span class="dest-region">Thụy Sĩ</span>
+            </div>
+            <h3>Thụy Sĩ</h3>
+            <div class="dest-meta">
+              <span><strong>Từ 58.990.000₫</strong></span>
+              <span>6 ngày 5 đêm</span>
+            </div>
+          </div>
+        </a>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="footer-inner">
+      <div class="footer-brand">
+        <a href="index.html" class="logo">DreamTravel</a>
+        <p>Tour du lịch trọn gói — Trải nghiệm đáng nhớ mỗi chuyến đi.</p>
+      </div>
+      <div class="footer-links">
+        <a href="index.html#tours">Tour</a>
+        <a href="diem-den.html">Điểm đến</a>
+        <a href="chinh-sach.html">Chính sách</a>
+        <a href="lien-he.html#contact">Thông tin liên hệ</a>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      © 2025 DreamTravel. All rights reserved.
+    </div>
+  </footer>
+
+  <script>
+    const header = document.getElementById('header');
+    window.addEventListener('scroll', function() {
+      header.classList.toggle('scrolled', window.scrollY > 80);
+    });
+
+    const searchInput = document.getElementById('destinationSearch');
+    const clearBtn = document.getElementById('clearSearch');
+    const countEl = document.getElementById('searchCount');
+    const emptyEl = document.getElementById('searchEmpty');
+    const cards = Array.from(document.querySelectorAll('.dest-card'));
+    const sections = Array.from(document.querySelectorAll('main section'));
+
+    function normalize(s) {
+      return (s || '')
+        .toString()
+        .toLowerCase()
+        .normalize('NFD')
+        .replace(/[\u0300-\u036f]/g, '')
+        .trim();
+    }
+
+    // Build search text per card once.
+    for (const card of cards) {
+      const label = card.querySelector('.label')?.textContent || '';
+      const region = card.querySelector('.region')?.textContent || '';
+      const meta = card.querySelector('.meta')?.textContent || '';
+      card.dataset.search = normalize(`${label} ${region} ${meta}`);
+    }
+
+    function updateVisibility() {
+      const q = normalize(searchInput.value);
+      let shown = 0;
+
+      for (const card of cards) {
+        const match = !q || (card.dataset.search || '').includes(q);
+        card.style.display = match ? '' : 'none';
+        if (match) shown += 1;
+      }
+
+      // Hide/show each section if it has no visible cards.
+      for (const section of sections) {
+        const grid = section.querySelector('.destinations-grid');
+        if (!grid) continue;
+        const anyVisible = Array.from(grid.querySelectorAll('.dest-card')).some(c => c.style.display !== 'none');
+        section.style.display = anyVisible ? '' : 'none';
+      }
+
+      emptyEl.style.display = shown === 0 ? 'block' : 'none';
+
+      if (!q) {
+        countEl.textContent = 'Đang hiển thị tất cả điểm đến.';
+        return;
+      }
+
+      countEl.textContent = `Tìm thấy ${shown} điểm đến phù hợp cho “${searchInput.value.trim()}”.`;
+    }
+
+    searchInput?.addEventListener('input', updateVisibility);
+    clearBtn?.addEventListener('click', () => {
+      searchInput.value = '';
+      searchInput.focus();
+      updateVisibility();
+    });
+
+    updateVisibility();
+  </script>
+</body>
+</html>

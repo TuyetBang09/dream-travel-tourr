@@ -1,0 +1,692 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Chi tiết điểm đến — DreamTravel</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #faf9f6;
+      --surface: #ffffff;
+      --surface-2: #f2f0eb;
+      --accent: #c17f59;
+      --accent-soft: rgba(193, 127, 89, 0.12);
+      --text: #1a1a1a;
+      --text-muted: #5c5c5c;
+      --border: #e5e2dc;
+    }
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body { font-family: 'Outfit', sans-serif; background: var(--bg); color: var(--text); line-height: 1.6; }
+    header {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+      padding: 1rem 2rem;
+      background: rgba(255, 255, 255, 0.9);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+    }
+    .header-inner {
+      max-width: 1280px; margin: 0 auto;
+      display: flex; align-items: center; justify-content: space-between;
+    }
+    .logo { font-family: 'Playfair Display', serif; font-size: 1.5rem; font-weight: 600; color: var(--accent); text-decoration: none; }
+    nav { display: flex; gap: 2rem; }
+    nav a { color: var(--text-muted); text-decoration: none; font-weight: 500; }
+    nav a:hover { color: var(--accent); }
+    .btn {
+      display: inline-block; padding: 0.65rem 1.4rem; border-radius: 8px; font-weight: 500; text-decoration: none;
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+    .btn-outline { border: 1px solid var(--border); color: var(--text); }
+    .btn-outline:hover { border-color: var(--accent); color: var(--accent); }
+    .btn-primary { background: var(--accent); color: #fff; }
+    .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 8px 24px rgba(193, 127, 89, 0.35); }
+
+    .detail-hero {
+      height: 55vh; min-height: 360px; margin-top: 56px;
+      background: var(--surface-2) center/cover no-repeat;
+      position: relative;
+    }
+    .detail-hero::after {
+      content: ''; position: absolute; inset: 0;
+      background: linear-gradient(180deg, transparent 40%, rgba(0,0,0,0.6) 100%);
+    }
+    .detail-hero .inner {
+      position: absolute; bottom: 0; left: 0; right: 0;
+      padding: 3rem 2rem 2rem;
+      max-width: 1280px; margin: 0 auto;
+      z-index: 1; color: #fff;
+    }
+    .detail-hero .region-tag {
+      display: inline-block; padding: 0.25rem 0.6rem; background: rgba(255,255,255,0.25);
+      border-radius: 6px; font-size: 0.8rem; margin-bottom: 0.5rem;
+    }
+    .detail-hero h1 { font-family: 'Playfair Display', serif; font-size: clamp(1.8rem, 4vw, 2.6rem); font-weight: 600; text-shadow: 0 2px 10px rgba(0,0,0,0.3); }
+
+    .breadcrumb {
+      max-width: 1280px; margin: 0 auto; padding: 1rem 2rem;
+      font-size: 0.9rem; color: var(--text-muted);
+    }
+    .breadcrumb a { color: var(--accent); text-decoration: none; }
+
+    .content-wrap { max-width: 900px; margin: 0 auto; padding: 2rem; }
+    .price-duration {
+      display: flex; gap: 2rem; flex-wrap: wrap; align-items: center;
+      padding: 1.25rem 1.5rem; background: var(--accent-soft); border-radius: 12px;
+      margin-bottom: 2rem; border: 1px solid rgba(193, 127, 89, 0.25);
+    }
+    .price-duration .item { display: flex; align-items: center; gap: 0.5rem; }
+    .price-duration .item strong { color: var(--accent); font-size: 1.1rem; }
+    .price-duration .item span { color: var(--text-muted); font-size: 0.95rem; }
+    .intro { font-size: 1.1rem; color: var(--text-muted); line-height: 1.8; margin-bottom: 2.5rem; }
+
+    .section-title { font-family: 'Playfair Display', serif; font-size: 1.4rem; margin-bottom: 1rem; color: var(--text); }
+    .gallery {
+      display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+      gap: 0.75rem; margin-bottom: 2.5rem;
+    }
+    .gallery img {
+      width: 100%; height: 160px; object-fit: cover; border-radius: 12px;
+    }
+    .services-list {
+      list-style: none; margin-bottom: 2rem;
+    }
+    .services-list li {
+      padding: 0.75rem 1rem; margin-bottom: 0.5rem;
+      background: var(--surface); border: 1px solid var(--border); border-radius: 10px;
+      display: flex; align-items: center; gap: 0.75rem;
+    }
+    .services-list li::before { content: '✓'; color: var(--accent); font-weight: 700; }
+
+    .cta-buttons {
+      display: flex; gap: 1rem; flex-wrap: wrap; margin-top: 2rem; padding-top: 2rem; border-top: 1px solid var(--border);
+    }
+    .cta-buttons .btn-primary { padding: 0.9rem 1.8rem; font-size: 1rem; }
+    .cta-buttons .btn-outline { padding: 0.9rem 1.8rem; font-size: 1rem; }
+
+    .not-found {
+      text-align: center; padding: 6rem 2rem;
+    }
+    .not-found h2 { font-family: 'Playfair Display', serif; margin-bottom: 1rem; }
+    .not-found p { color: var(--text-muted); margin-bottom: 1.5rem; }
+
+    footer {
+      border-top: 1px solid var(--border); padding: 3rem 2rem 2rem;
+      max-width: 1280px; margin: 0 auto; background: var(--surface); margin-top: 3rem;
+    }
+    .footer-inner { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 2rem; margin-bottom: 2rem; }
+    .footer-brand .logo { display: block; margin-bottom: 0.5rem; }
+    .footer-brand p { color: var(--text-muted); font-size: 0.9rem; }
+    .footer-links { display: flex; gap: 2rem; }
+    .footer-links a { color: var(--text-muted); text-decoration: none; }
+    .footer-links a:hover { color: var(--accent); }
+    .footer-bottom { padding-top: 1.5rem; border-top: 1px solid var(--border); color: var(--text-muted); font-size: 0.85rem; text-align: center; }
+
+    @media (max-width: 768px) {
+      nav { display: none; }
+      .detail-hero { margin-top: 52px; min-height: 280px; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="header-inner">
+      <a href="index.html" class="logo">DreamTravel</a>
+      <nav>
+        <a href="index.html#tours">Tour</a>
+        <a href="diem-den.html">Điểm đến</a>
+        <a href="dat-tour.html">Đặt tour</a>
+        <a href="lien-he.html#contact">Thông tin liên hệ</a>
+      </nav>
+      <div>
+        <a href="index.html#contact" class="btn btn-outline">Đăng nhập</a>
+        <a href="index.html#tours" class="btn btn-primary">Xem tour</a>
+      </div>
+    </div>
+  </header>
+
+  <main id="main-content">
+    <div class="not-found" id="not-found" style="display: none;">
+      <h2>Không tìm thấy địa điểm</h2>
+      <p>Địa điểm bạn tìm kiếm không tồn tại hoặc đã bị thay đổi.</p>
+      <a href="diem-den.html" class="btn btn-primary">Quay lại Điểm đến</a>
+    </div>
+  </main>
+
+  <footer>
+    <div class="footer-inner">
+      <div class="footer-brand">
+        <a href="index.html" class="logo">DreamTravel</a>
+        <p>Tour du lịch trọn gói — Trải nghiệm đáng nhớ mỗi chuyến đi.</p>
+      </div>
+      <div class="footer-links">
+        <a href="index.html#tours">Tour</a>
+        <a href="diem-den.html">Điểm đến</a>
+        <a href="chinh-sach.html">Chính sách</a>
+        <a href="lien-he.html#contact">Thông tin liên hệ</a>
+      </div>
+    </div>
+    <div class="footer-bottom">© 2025 DreamTravel. All rights reserved.</div>
+  </footer>
+
+  <script>
+    const DATA = {
+      "sa-pa": {
+        name: "Sa Pa",
+        region: "Lào Cai",
+        type: "trong-nuoc",
+        price: "Từ 2.490.000₫",
+        duration: "2 ngày 1 đêm",
+        intro: "Sa Pa nằm ở độ cao trung bình 1.500–1.800m, khí hậu mát mẻ quanh năm với ruộng bậc thang trải vàng, đỉnh Fansipan hùng vĩ và bản làng dân tộc Mông, Dao. Du khách có thể trekking, đi cáp treo Fansipan, thăm bản Cát Cát, Tả Van và thưởng thức ẩm thực vùng cao.",
+        image: "https://images.unsplash.com/photo-1552465011-b4e21bf6e79a?w=1200&q=85",
+        images: [
+          "https://images.unsplash.com/photo-1552465011-b4e21bf6e79a?w=600&q=80",
+          "https://images.unsplash.com/photo-1528127269322-539801943592?w=600&q=80",
+          "https://images.unsplash.com/photo-1528181304800-259b08848526?w=600&q=80",
+          "https://images.unsplash.com/photo-1596422846548-75d34b0c2b70?w=600&q=80",
+          "https://images.unsplash.com/photo-1559827260-dc66d43bef33?w=600&q=80"
+        ],
+        services: ["Tour leo Fansipan bằng cáp treo", "Trekking bản Cát Cát, Tả Van", "Homestay trải nghiệm văn hóa", "Tour ruộng bậc thang & chợ tình", "Ăn uống đặc sản vùng cao"]
+      },
+      "ha-long": {
+        name: "Vịnh Hạ Long",
+        region: "Quảng Ninh",
+        type: "trong-nuoc",
+        price: "Từ 3.890.000₫",
+        duration: "3 ngày 2 đêm",
+        intro: "Vịnh Hạ Long với hàng nghìn đảo đá vôi nhô lên từ làn nước xanh ngọc là di sản thiên nhiên thế giới UNESCO. Du thuyền qua vịnh, kayak, thăm hang Sửng Sốt, hang Đầu Gỗ và nghỉ đêm trên tàu hoặc tại Tuần Châu là trải nghiệm không thể bỏ lỡ.",
+        image: "https://images.unsplash.com/photo-1528127269322-539801943592?w=1200&q=85",
+        images: [
+          "https://images.unsplash.com/photo-1528127269322-539801943592?w=600&q=80",
+          "https://images.unsplash.com/photo-1552465011-b4e21bf6e79a?w=600&q=80",
+          "https://images.unsplash.com/photo-1559827260-dc66d43bef33?w=600&q=80",
+          "https://images.unsplash.com/photo-1528181304800-259b08848526?w=600&q=80",
+          "https://images.unsplash.com/photo-1596422846548-75d34b0c2b70?w=600&q=80"
+        ],
+        services: ["Du thuyền 1–2 đêm trên vịnh", "Kayak khám phá hang động", "Tour Tuần Châu & Sun World", "Chèo thuyền truyền thống", "Ăn hải sản trên tàu"]
+      },
+      "da-nang-hoi-an": {
+        name: "Đà Nẵng — Hội An",
+        region: "Quảng Nam",
+        type: "trong-nuoc",
+        price: "Từ 3.290.000₫",
+        duration: "3 ngày 2 đêm",
+        intro: "Đà Nẵng với bãi biển Mỹ Khê, cầu Rồng và Bà Nà Hills; Hội An với phố cổ đèn lồng, ẩm thực và làng rau Trà Quế. Kết hợp biển, núi và văn hóa trong một chuyến đi miền Trung đáng nhớ.",
+        image: "https://images.unsplash.com/photo-1528181304800-259b08848526?w=1200&q=85",
+        images: [
+          "https://images.unsplash.com/photo-1528181304800-259b08848526?w=600&q=80",
+          "https://images.unsplash.com/photo-1552465011-b4e21bf6e79a?w=600&q=80",
+          "https://images.unsplash.com/photo-1596422846548-75d34b0c2b70?w=600&q=80",
+          "https://images.unsplash.com/photo-1559827260-dc66d43bef33?w=600&q=80",
+          "https://images.unsplash.com/photo-1528127269322-539801943592?w=600&q=80"
+        ],
+        services: ["Tour phố cổ Hội An & đèn lồng", "Bà Nà Hills & cầu Vàng", "Biển Mỹ Khê, Cù Lao Chàm", "Ẩm thực miền Trung", "Làng rau Trà Quế, làng gốm Thanh Hà"]
+      },
+      "ninh-binh": {
+        name: "Ninh Bình — Tràng An",
+        region: "Ninh Bình",
+        type: "trong-nuoc",
+        price: "Từ 1.890.000₫",
+        duration: "2 ngày 1 đêm",
+        intro: "Ninh Bình được mệnh danh 'Hạ Long trên cạn' với Tràng An, Tam Cốc, chùa Bái Đính và hang Múa. Du thuyền qua sông giữa núi đá vôi, thăm đền Trần và cảnh quay Kong: Skull Island tạo nên hành trình văn hóa – thiên nhiên độc đáo.",
+        image: "https://images.unsplash.com/photo-1596422846548-75d34b0c2b70?w=1200&q=85",
+        images: [
+          "https://images.unsplash.com/photo-1596422846548-75d34b0c2b70?w=600&q=80",
+          "https://images.unsplash.com/photo-1552465011-b4e21bf6e79a?w=600&q=80",
+          "https://images.unsplash.com/photo-1528181304800-259b08848526?w=600&q=80",
+          "https://images.unsplash.com/photo-1528127269322-539801943592?w=600&q=80",
+          "https://images.unsplash.com/photo-1559827260-dc66d43bef33?w=600&q=80"
+        ],
+        services: ["Chèo thuyền Tràng An, Tam Cốc", "Thăm chùa Bái Đính", "Leo hang Múa view toàn cảnh", "Đền Trần, cố đô Hoa Lư", "Homestay bên ruộng lúa"]
+      },
+      "nha-trang": {
+        name: "Nha Trang",
+        region: "Khánh Hòa",
+        type: "trong-nuoc",
+        price: "Từ 4.590.000₫",
+        duration: "4 ngày 3 đêm",
+        intro: "Nha Trang nổi tiếng với bãi biển dài, nước trong xanh và các đảo như Hòn Mun, Hòn Tắm. Du khách có thể lặn ngắm san hô, tắm bùn khoáng I-Resort, tham quan Tháp Bà Ponagar và thưởng thức hải sản tươi sống.",
+        image: "https://images.unsplash.com/photo-1559827260-dc66d43bef33?w=1200&q=85",
+        images: [
+          "https://images.unsplash.com/photo-1559827260-dc66d43bef33?w=600&q=80",
+          "https://images.unsplash.com/photo-1528127269322-539801943592?w=600&q=80",
+          "https://images.unsplash.com/photo-1544551763-46a013bb70d5?w=600&q=80",
+          "https://images.unsplash.com/photo-1528181304800-259b08848526?w=600&q=80",
+          "https://images.unsplash.com/photo-1596422846548-75d34b0c2b70?w=600&q=80"
+        ],
+        services: ["Tour lặn biển Hòn Mun", "Tắm bùn khoáng I-Resort", "Tháp Bà Ponagar, Long Sơn", "Chèo thuyền kayak, cano", "Ẩm thực hải sản"]
+      },
+      "phu-quoc": {
+        name: "Phú Quốc",
+        region: "Kiên Giang",
+        type: "trong-nuoc",
+        price: "Từ 5.990.000₫",
+        duration: "4 ngày 3 đêm",
+        intro: "Đảo Ngọc Phú Quốc với bãi biển hoang sơ, rừng nguyên sinh và làng chài. Du khách có thể lặn ngắm san hô, thăm vườn tiêu, nhà thùng nước mắm, Vinpearl và Safari, hoặc nghỉ dưỡng tại resort ven biển.",
+        image: "https://images.unsplash.com/photo-1544551763-46a013bb70d5?w=1200&q=85",
+        images: [
+          "https://images.unsplash.com/photo-1544551763-46a013bb70d5?w=600&q=80",
+          "https://images.unsplash.com/photo-1559827260-dc66d43bef33?w=600&q=80",
+          "https://images.unsplash.com/photo-1528127269322-539801943592?w=600&q=80",
+          "https://images.unsplash.com/photo-1528181304800-259b08848526?w=600&q=80",
+          "https://images.unsplash.com/photo-1596422846548-75d34b0c2b70?w=600&q=80"
+        ],
+        services: ["Tour lặn ngắm san hô", "Vinpearl, Safari Phú Quốc", "Làng chài, vườn tiêu, nước mắm", "Resort & spa biển", "Câu cá, chèo thuyền"]
+      },
+      "da-lat": {
+        name: "Đà Lạt",
+        region: "Lâm Đồng",
+        type: "trong-nuoc",
+        price: "Từ 2.990.000₫",
+        duration: "3 ngày 2 đêm",
+        intro: "Thành phố ngàn hoa với khí hậu mát mẻ quanh năm, đồi chè, vườn dâu và kiến trúc Pháp. Đà Lạt là điểm đến lý tưởng cho du lịch nghỉ dưỡng, chụp ảnh và trải nghiệm canh nông: vườn hoa, cầu treo, hồ Xuân Hương.",
+        image: "https://images.unsplash.com/photo-1506905925346-21bda4d32df4?w=1200&q=85",
+        images: [
+          "https://images.unsplash.com/photo-1506905925346-21bda4d32df4?w=600&q=80",
+          "https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?w=600&q=80",
+          "https://images.unsplash.com/photo-1552465011-b4e21bf6e79a?w=600&q=80",
+          "https://images.unsplash.com/photo-1528181304800-259b08848526?w=600&q=80",
+          "https://images.unsplash.com/photo-1596422846548-75d34b0c2b70?w=600&q=80"
+        ],
+        services: ["Tour đồi chè, vườn hoa", "Thung lũng Tình Yêu, hồ Xuân Hương", "Chợ Đà Lạt, ẩm thực địa phương", "Homestay view núi", "Canh nông: hái dâu, cà phê"]
+      },
+      "hue": {
+        name: "Huế",
+        region: "Thừa Thiên Huế",
+        type: "trong-nuoc",
+        price: "Từ 3.490.000₫",
+        duration: "3 ngày 2 đêm",
+        intro: "Cố đô Huế với Đại Nội, lăng tẩm các vua Nguyễn, sông Hương và ẩm thực cung đình. Du khách có thể đi thuyền rồng, thăm chùa Thiên Mụ, biển Lăng Cô và trải nghiệm văn hóa di sản UNESCO.",
+        image: "https://images.unsplash.com/photo-1528181304800-259b08848526?w=1200&q=85",
+        images: [
+          "https://images.unsplash.com/photo-1528181304800-259b08848526?w=600&q=80",
+          "https://images.unsplash.com/photo-1596422846548-75d34b0c2b70?w=600&q=80",
+          "https://images.unsplash.com/photo-1552465011-b4e21bf6e79a?w=600&q=80",
+          "https://images.unsplash.com/photo-1528127269322-539801943592?w=600&q=80",
+          "https://images.unsplash.com/photo-1559827260-dc66d43bef33?w=600&q=80"
+        ],
+        services: ["Tour Đại Nội, lăng Khải Định, Tự Đức", "Thuyền rồng sông Hương", "Chùa Thiên Mụ", "Ẩm thực cung đình Huế", "Biển Lăng Cô, Bạch Mã"]
+      },
+      "quy-nhon": {
+        name: "Quy Nhơn",
+        region: "Bình Định",
+        type: "trong-nuoc",
+        price: "Từ 3.790.000₫",
+        duration: "3 ngày 2 đêm",
+        intro: "Quy Nhơn với bãi biển dài, bình yên và tháp Chăm Bình Định. Thành phố biển ít đông đúc, phù hợp nghỉ dưỡng, tắm biển và kết hợp thăm Eo Gió, Kỳ Co, tháp Đôi.",
+        image: "https://images.unsplash.com/photo-1559827260-dc66d43bef33?w=1200&q=85",
+        images: [
+          "https://images.unsplash.com/photo-1559827260-dc66d43bef33?w=600&q=80",
+          "https://images.unsplash.com/photo-1528127269322-539801943592?w=600&q=80",
+          "https://images.unsplash.com/photo-1544551763-46a013bb70d5?w=600&q=80",
+          "https://images.unsplash.com/photo-1528181304800-259b08848526?w=600&q=80",
+          "https://images.unsplash.com/photo-1596422846548-75d34b0c2b70?w=600&q=80"
+        ],
+        services: ["Tour Eo Gió, Kỳ Co", "Tháp Chăm Bình Định", "Tắm biển, resort", "Ẩm thực biển địa phương", "Lặn, chèo thuyền"]
+      },
+      "con-dao": {
+        name: "Côn Đảo",
+        region: "Bà Rịa - Vũng Tàu",
+        type: "trong-nuoc",
+        price: "Từ 6.990.000₫",
+        duration: "4 ngày 3 đêm",
+        intro: "Côn Đảo là quần đảo hoang sơ với lịch sử nhà tù, bãi biển đẹp và rùa biển đẻ trứng. Du khách có thể thăm di tích lịch sử, lặn ngắm san hô, xem rùa về đẻ và tận hưởng không gian yên bình.",
+        image: "https://images.unsplash.com/photo-1544551763-46a013bb70d5?w=1200&q=85",
+        images: [
+          "https://images.unsplash.com/photo-1544551763-46a013bb70d5?w=600&q=80",
+          "https://images.unsplash.com/photo-1559827260-dc66d43bef33?w=600&q=80",
+          "https://images.unsplash.com/photo-1528127269322-539801943592?w=600&q=80",
+          "https://images.unsplash.com/photo-1528181304800-259b08848526?w=600&q=80",
+          "https://images.unsplash.com/photo-1596422846548-75d34b0c2b70?w=600&q=80"
+        ],
+        services: ["Tour di tích nhà tù Côn Đảo", "Lặn ngắm san hô", "Xem rùa biển đẻ trứng", "Tắm biển, trekking", "Nghỉ dưỡng resort"]
+      },
+      "mui-ne": {
+        name: "Mũi Né",
+        region: "Bình Thuận",
+        type: "trong-nuoc",
+        price: "Từ 2.890.000₫",
+        duration: "3 ngày 2 đêm",
+        intro: "Mũi Né nổi tiếng với đồi cát bay, bãi biển dài và hoạt động thể thao biển. Du khách có thể chơi lướt ván, dù lượn, thăm đồi cát đỏ, làng chài và thưởng thức hải sản tươi.",
+        image: "https://images.unsplash.com/photo-1507525428034-b723cf961d3e?w=1200&q=85",
+        images: [
+          "https://images.unsplash.com/photo-1507525428034-b723cf961d3e?w=600&q=80",
+          "https://images.unsplash.com/photo-1559827260-dc66d43bef33?w=600&q=80",
+          "https://images.unsplash.com/photo-1528127269322-539801943592?w=600&q=80",
+          "https://images.unsplash.com/photo-1544551763-46a013bb70d5?w=600&q=80",
+          "https://images.unsplash.com/photo-1528181304800-259b08848526?w=600&q=80"
+        ],
+        services: ["Tour đồi cát bay", "Lướt ván, dù lượn", "Làng chài, chợ hải sản", "Resort biển, spa", "Chụp ảnh bình minh/hoàng hôn"]
+      },
+      "ha-giang": {
+        name: "Hà Giang",
+        region: "Hà Giang",
+        type: "trong-nuoc",
+        price: "Từ 3.690.000₫",
+        duration: "4 ngày 3 đêm",
+        intro: "Hà Giang với cao nguyên đá Đồng Văn, cung đèo Mã Pì Lèng và bản làng dân tộc. Hành trình 'con đường Hạnh phúc' qua đèo, chợ phiên và ruộng bậc thang tạo nên trải nghiệm khó quên.",
+        image: "https://images.unsplash.com/photo-1552465011-b4e21bf6e79a?w=1200&q=85",
+        images: [
+          "https://images.unsplash.com/photo-1552465011-b4e21bf6e79a?w=600&q=80",
+          "https://images.unsplash.com/photo-1596422846548-75d34b0c2b70?w=600&q=80",
+          "https://images.unsplash.com/photo-1528181304800-259b08848526?w=600&q=80",
+          "https://images.unsplash.com/photo-1528127269322-539801943592?w=600&q=80",
+          "https://images.unsplash.com/photo-1559827260-dc66d43bef33?w=600&q=80"
+        ],
+        services: ["Tour cao nguyên đá Đồng Văn", "Đèo Mã Pì Lèng", "Chợ phiên vùng cao", "Homestay dân tộc", "Trekking, xe máy"]
+      },
+      "cao-bang": {
+        name: "Cao Bằng",
+        region: "Cao Bằng",
+        type: "trong-nuoc",
+        price: "Từ 2.790.000₫",
+        duration: "3 ngày 2 đêm",
+        intro: "Cao Bằng với thác Bản Giốc, động Ngườm Ngao và hồ Thang Hen. Vùng non nước hữu tình phía Bắc, kết hợp di tích Pác Bó và văn hóa dân tộc Tày, Nùng.",
+        image: "https://images.unsplash.com/photo-1596422846548-75d34b0c2b70?w=1200&q=85",
+        images: [
+          "https://images.unsplash.com/photo-1596422846548-75d34b0c2b70?w=600&q=80",
+          "https://images.unsplash.com/photo-1552465011-b4e21bf6e79a?w=600&q=80",
+          "https://images.unsplash.com/photo-1528181304800-259b08848526?w=600&q=80",
+          "https://images.unsplash.com/photo-1528127269322-539801943592?w=600&q=80",
+          "https://images.unsplash.com/photo-1559827260-dc66d43bef33?w=600&q=80"
+        ],
+        services: ["Thác Bản Giốc", "Động Ngườm Ngao", "Pác Bó, hồ Thang Hen", "Homestay bản làng", "Ẩm thực vùng cao"]
+      },
+      "can-tho": {
+        name: "Cần Thơ — Miền Tây",
+        region: "Đồng bằng sông Cửu Long",
+        type: "trong-nuoc",
+        price: "Từ 2.190.000₫",
+        duration: "2 ngày 1 đêm",
+        intro: "Cần Thơ là trung tâm miền Tây với chợ nổi Cái Răng, vườn trái cây và sông nước. Du khách đi xuồng chợ nổi sáng sớm, thăm vườn, ăn trái cây và trải nghiệm đời sống sông nước Nam Bộ.",
+        image: "https://images.unsplash.com/photo-1559827260-dc66d43bef33?w=1200&q=85",
+        images: [
+          "https://images.unsplash.com/photo-1559827260-dc66d43bef33?w=600&q=80",
+          "https://images.unsplash.com/photo-1596422846548-75d34b0c2b70?w=600&q=80",
+          "https://images.unsplash.com/photo-1528181304800-259b08848526?w=600&q=80",
+          "https://images.unsplash.com/photo-1552465011-b4e21bf6e79a?w=600&q=80",
+          "https://images.unsplash.com/photo-1528127269322-539801943592?w=600&q=80"
+        ],
+        services: ["Chợ nổi Cái Răng", "Vườn trái cây, ăn trái tại vườn", "Đi xuồng, tắc ráng", "Ẩm thực miền Tây", "Homestay vườn"]
+      },
+      "campuchia-angkor": {
+        name: "Campuchia — Angkor",
+        region: "Campuchia",
+        type: "quoc-te",
+        price: "Từ 8.990.000₫",
+        duration: "4 ngày 3 đêm",
+        intro: "Quần thể đền Angkor Wat, Angkor Thom và Ta Prohm là di sản văn hóa thế giới tại Siem Reap. Du khách khám phá đền đài cổ, xem bình minh Angkor Wat và trải nghiệm văn hóa Khmer, ẩm thực và chợ đêm.",
+        image: "https://images.unsplash.com/photo-1589829545856-d10d557cf95f?w=1200&q=85",
+        images: [
+          "https://images.unsplash.com/photo-1589829545856-d10d557cf95f?w=600&q=80",
+          "https://images.unsplash.com/photo-1525625293386-3f8f99389edd?w=600&q=80",
+          "https://images.unsplash.com/photo-1493976040374-85c8e12f0c0e?w=600&q=80",
+          "https://images.unsplash.com/photo-1538485399081-7191377e8241?w=600&q=80",
+          "https://images.unsplash.com/photo-1502602898657-3e91760cbb34?w=600&q=80"
+        ],
+        services: ["Tour Angkor Wat, Angkor Thom, Ta Prohm", "Bình minh Angkor", "Làng nổi Tonle Sap", "Chợ đêm Siem Reap", "Ẩm thực Khmer"]
+      },
+      "singapore": {
+        name: "Singapore",
+        region: "Singapore",
+        type: "quoc-te",
+        price: "Từ 12.990.000₫",
+        duration: "3 ngày 2 đêm",
+        intro: "Đảo quốc sư tử với Marina Bay Sands, Gardens by the Bay, Sentosa và Orchard Road. Singapore kết hợp hiện đại, sạch sẽ và ẩm thực đa văn hóa, phù hợp du lịch gia đình và mua sắm.",
+        image: "https://images.unsplash.com/photo-1525625293386-3f8f99389edd?w=1200&q=85",
+        images: [
+          "https://images.unsplash.com/photo-1525625293386-3f8f99389edd?w=600&q=80",
+          "https://images.unsplash.com/photo-1589829545856-d10d557cf95f?w=600&q=80",
+          "https://images.unsplash.com/photo-1493976040374-85c8e12f0c0e?w=600&q=80",
+          "https://images.unsplash.com/photo-1538485399081-7191377e8241?w=600&q=80",
+          "https://images.unsplash.com/photo-1502602898657-3e91760cbb34?w=600&q=80"
+        ],
+        services: ["Marina Bay, Gardens by the Bay", "Sentosa Island", "Mua sắm Orchard Road", "Chinatown, Little India", "Ẩm thực đa văn hóa"]
+      },
+      "tokyo-kyoto": {
+        name: "Tokyo — Kyoto",
+        region: "Nhật Bản",
+        type: "quoc-te",
+        price: "Từ 32.990.000₫",
+        duration: "5 ngày 4 đêm",
+        intro: "Tokyo hiện đại với Shibuya, Akihabara và sushi; Kyoto cổ kính với đền chùa, rừng tre và geisha. Hành trình Nhật Bản kết hợp công nghệ, truyền thống và ẩm thực tinh tế.",
+        image: "https://images.unsplash.com/photo-1493976040374-85c8e12f0c0e?w=1200&q=85",
+        images: [
+          "https://images.unsplash.com/photo-1493976040374-85c8e12f0c0e?w=600&q=80",
+          "https://images.unsplash.com/photo-1525625293386-3f8f99389edd?w=600&q=80",
+          "https://images.unsplash.com/photo-1589829545856-d10d557cf95f?w=600&q=80",
+          "https://images.unsplash.com/photo-1538485399081-7191377e8241?w=600&q=80",
+          "https://images.unsplash.com/photo-1502602898657-3e91760cbb34?w=600&q=80"
+        ],
+        services: ["Tour Tokyo: Shibuya, Asakusa, Akihabara", "Kyoto: Fushimi Inari, Kinkakuji", "Núi Phú Sĩ", "Ẩm thực: sushi, ramen", "Mua sắm, onsen"]
+      },
+      "seoul-jeju": {
+        name: "Seoul — Jeju",
+        region: "Hàn Quốc",
+        type: "quoc-te",
+        price: "Từ 28.990.000₫",
+        duration: "5 ngày 4 đêm",
+        intro: "Seoul sôi động với Gyeongbokgung, Myeongdong và K-pop; đảo Jeju với thiên nhiên núi lửa, bãi biển và văn hóa. Kết hợp đô thị và nghỉ dưỡng trong một chuyến Hàn Quốc.",
+        image: "https://images.unsplash.com/photo-1538485399081-7191377e8241?w=1200&q=85",
+        images: [
+          "https://images.unsplash.com/photo-1538485399081-7191377e8241?w=600&q=80",
+          "https://images.unsplash.com/photo-1493976040374-85c8e12f0c0e?w=600&q=80",
+          "https://images.unsplash.com/photo-1525625293386-3f8f99389edd?w=600&q=80",
+          "https://images.unsplash.com/photo-1589829545856-d10d557cf95f?w=600&q=80",
+          "https://images.unsplash.com/photo-1502602898657-3e91760cbb34?w=600&q=80"
+        ],
+        services: ["Seoul: cung điện, Myeongdong, Dongdaemun", "Jeju: núi Hallasan, bãi biển", "Trải nghiệm K-pop, hanbok", "Ẩm thực Hàn: BBQ, bibimbap", "Mua sắm mỹ phẩm"]
+      },
+      "bangkok-phuket": {
+        name: "Bangkok — Phuket",
+        region: "Thái Lan",
+        type: "quoc-te",
+        price: "Từ 15.990.000₫",
+        duration: "5 ngày 4 đêm",
+        intro: "Bangkok với chùa Vàng, chợ nổi và ẩm thực đường phố; Phuket với biển đẹp, Patong và đảo Phi Phi. Thái Lan mang đến trải nghiệm văn hóa, mua sắm và nghỉ dưỡng biển.",
+        image: "https://images.unsplash.com/photo-1508009603885-50cf7c579365?w=1200&q=85",
+        images: [
+          "https://images.unsplash.com/photo-1508009603885-50cf7c579365?w=600&q=80",
+          "https://images.unsplash.com/photo-1525625293386-3f8f99389edd?w=600&q=80",
+          "https://images.unsplash.com/photo-1589829545856-d10d557cf95f?w=600&q=80",
+          "https://images.unsplash.com/photo-1559827260-dc66d43bef33?w=600&q=80",
+          "https://images.unsplash.com/photo-1544551763-46a013bb70d5?w=600&q=80"
+        ],
+        services: ["Bangkok: chùa Vàng, chợ nổi", "Phuket: Patong, đảo Phi Phi", "Massage, spa Thái", "Ẩm thực Thái", "Mua sắm chợ đêm"]
+      },
+      "paris-lyon": {
+        name: "Paris — Lyon",
+        region: "Pháp",
+        type: "quoc-te",
+        price: "Từ 52.990.000₫",
+        duration: "6 ngày 5 đêm",
+        intro: "Paris với tháp Eiffel, bảo tàng Louvre và Versailles; Lyon với ẩm thực và phố cổ. Hành trình Pháp đem lại nghệ thuật, lịch sử và ẩm thực đẳng cấp thế giới.",
+        image: "https://images.unsplash.com/photo-1502602898657-3e91760cbb34?w=1200&q=85",
+        images: [
+          "https://images.unsplash.com/photo-1502602898657-3e91760cbb34?w=600&q=80",
+          "https://images.unsplash.com/photo-1493976040374-85c8e12f0c0e?w=600&q=80",
+          "https://images.unsplash.com/photo-1525625293386-3f8f99389edd?w=600&q=80",
+          "https://images.unsplash.com/photo-1589829545856-d10d557cf95f?w=600&q=80",
+          "https://images.unsplash.com/photo-1538485399081-7191377e8241?w=600&q=80"
+        ],
+        services: ["Paris: tháp Eiffel, Louvre, Versailles", "Lyon: phố cổ, ẩm thực", "Du thuyền sông Seine", "Ẩm thực Pháp", "Mua sắm Champs-Élysées"]
+      },
+      "dai-loan": {
+        name: "Đài Loan",
+        region: "Đài Loan",
+        type: "quoc-te",
+        price: "Từ 18.990.000₫",
+        duration: "5 ngày 4 đêm",
+        intro: "Đài Bắc với chợ đêm, Đài 101 và ẩm thực đường phố; Đài Trung, Cao Hùng và thiên nhiên Taroko. Đài Loan kết hợp hiện đại, ẩm thực phong phú và con người thân thiện.",
+        image: "https://images.unsplash.com/photo-1493976040374-85c8e12f0c0e?w=1200&q=85",
+        images: [
+          "https://images.unsplash.com/photo-1493976040374-85c8e12f0c0e?w=600&q=80",
+          "https://images.unsplash.com/photo-1525625293386-3f8f99389edd?w=600&q=80",
+          "https://images.unsplash.com/photo-1589829545856-d10d557cf95f?w=600&q=80",
+          "https://images.unsplash.com/photo-1538485399081-7191377e8241?w=600&q=80",
+          "https://images.unsplash.com/photo-1502602898657-3e91760cbb34?w=600&q=80"
+        ],
+        services: ["Đài Bắc 101, chợ đêm Shilin", "Taroko Gorge", "Ẩm thực đường phố", "Đài Trung, Cao Hùng", "Mua sắm, trà sữa"]
+      },
+      "malaysia": {
+        name: "Malaysia",
+        region: "Malaysia",
+        type: "quoc-te",
+        price: "Từ 14.990.000₫",
+        duration: "4 ngày 3 đêm",
+        intro: "Kuala Lumpur với tháp đôi Petronas và chợ; Malacca di sản; Langkawi và Penang với biển và ẩm thực. Malaysia đa sắc tộc, ẩm thực đa dạng và chi phí hợp lý.",
+        image: "https://images.unsplash.com/photo-1596422846548-75d34b0c2b70?w=1200&q=85",
+        images: [
+          "https://images.unsplash.com/photo-1596422846548-75d34b0c2b70?w=600&q=80",
+          "https://images.unsplash.com/photo-1525625293386-3f8f99389edd?w=600&q=80",
+          "https://images.unsplash.com/photo-1559827260-dc66d43bef33?w=600&q=80",
+          "https://images.unsplash.com/photo-1589829545856-d10d557cf95f?w=600&q=80",
+          "https://images.unsplash.com/photo-1508009603885-50cf7c579365?w=600&q=80"
+        ],
+        services: ["KL: Petronas, Batu Caves", "Malacca di sản", "Langkawi, Penang", "Ẩm thực Malay, Ấn, Hoa", "Mua sắm, resort"]
+      },
+      "bali": {
+        name: "Bali",
+        region: "Indonesia",
+        type: "quoc-te",
+        price: "Từ 22.990.000₫",
+        duration: "5 ngày 4 đêm",
+        intro: "Bali với đền thờ, ruộng bậc thang Tegalalang, bãi biển và văn hóa truyền thống. Du khách có thể yoga, spa, lặn biển, thăm Ubud và thưởng thức ẩm thực Indonesia.",
+        image: "https://images.unsplash.com/photo-1537996194471-e657df975ab4?w=1200&q=85",
+        images: [
+          "https://images.unsplash.com/photo-1537996194471-e657df975ab4?w=600&q=80",
+          "https://images.unsplash.com/photo-1559827260-dc66d43bef33?w=600&q=80",
+          "https://images.unsplash.com/photo-1528181304800-259b08848526?w=600&q=80",
+          "https://images.unsplash.com/photo-1589829545856-d10d557cf95f?w=600&q=80",
+          "https://images.unsplash.com/photo-1508009603885-50cf7c579365?w=600&q=80"
+        ],
+        services: ["Ubud: ruộng bậc thang, đền", "Lặn biển, lướt sóng", "Yoga, spa", "Ẩm thực Bali", "Resort, villa"]
+      },
+      "uc": {
+        name: "Úc",
+        region: "Úc",
+        type: "quoc-te",
+        price: "Từ 45.990.000₫",
+        duration: "6 ngày 5 đêm",
+        intro: "Sydney với nhà hát Opera và cầu cảng; Melbourne nghệ thuật; Great Barrier Reef và Outback. Úc mang đến thiên nhiên hoang dã, thành phố sôi động và ẩm thực đa văn hóa.",
+        image: "https://images.unsplash.com/photo-1523482580671-f2161051856f?w=1200&q=85",
+        images: [
+          "https://images.unsplash.com/photo-1523482580671-f2161051856f?w=600&q=80",
+          "https://images.unsplash.com/photo-1502602898657-3e91760cbb34?w=600&q=80",
+          "https://images.unsplash.com/photo-1559827260-dc66d43bef33?w=600&q=80",
+          "https://images.unsplash.com/photo-1528127269322-539801943592?w=600&q=80",
+          "https://images.unsplash.com/photo-1589829545856-d10d557cf95f?w=600&q=80"
+        ],
+        services: ["Sydney: Opera House, Harbour Bridge", "Melbourne, Great Ocean Road", "Great Barrier Reef", "Thiên nhiên hoang dã", "Ẩm thực, rượu vang"]
+      },
+      "dubai": {
+        name: "Dubai",
+        region: "UAE",
+        type: "quoc-te",
+        price: "Từ 38.990.000₫",
+        duration: "5 ngày 4 đêm",
+        intro: "Dubai với Burj Khalifa, đảo nhân tạo Palm, mua sắm sang trọng và sa mạc. Thành phố vàng mang đến trải nghiệm xa hoa, công nghệ và văn hóa Ả Rập.",
+        image: "https://images.unsplash.com/photo-1512453979798-5ea266f8880c?w=1200&q=85",
+        images: [
+          "https://images.unsplash.com/photo-1512453979798-5ea266f8880c?w=600&q=80",
+          "https://images.unsplash.com/photo-1525625293386-3f8f99389edd?w=600&q=80",
+          "https://images.unsplash.com/photo-1502602898657-3e91760cbb34?w=600&q=80",
+          "https://images.unsplash.com/photo-1589829545856-d10d557cf95f?w=600&q=80",
+          "https://images.unsplash.com/photo-1538485399081-7191377e8241?w=600&q=80"
+        ],
+        services: ["Burj Khalifa, Dubai Mall", "Palm Jumeirah, Atlantis", "Tour sa mạc, cưỡi lạc đà", "Mua sắm sang trọng", "Ẩm thực Ả Rập"]
+      },
+      "y": {
+        name: "Ý — Rome, Florence, Venice",
+        region: "Ý",
+        type: "quoc-te",
+        price: "Từ 48.990.000₫",
+        duration: "7 ngày 6 đêm",
+        intro: "Rome với Colosseum và Vatican; Florence nghệ thuật Phục hưng; Venice với kênh đào và gondola. Ý là cái nôi văn hóa, kiến trúc và ẩm thực châu Âu.",
+        image: "https://images.unsplash.com/photo-1515542622106-78bda8ba0e5b?w=1200&q=85",
+        images: [
+          "https://images.unsplash.com/photo-1515542622106-78bda8ba0e5b?w=600&q=80",
+          "https://images.unsplash.com/photo-1502602898657-3e91760cbb34?w=600&q=80",
+          "https://images.unsplash.com/photo-1493976040374-85c8e12f0c0e?w=600&q=80",
+          "https://images.unsplash.com/photo-1525625293386-3f8f99389edd?w=600&q=80",
+          "https://images.unsplash.com/photo-1589829545856-d10d557cf95f?w=600&q=80"
+        ],
+        services: ["Rome: Colosseum, Vatican", "Florence: Uffizi, Duomo", "Venice: gondola, San Marco", "Ẩm thực Ý: pasta, pizza", "Mua sắm, rượu vang"]
+      },
+      "thuy-si": {
+        name: "Thụy Sĩ",
+        region: "Thụy Sĩ",
+        type: "quoc-te",
+        price: "Từ 58.990.000₫",
+        duration: "6 ngày 5 đêm",
+        intro: "Thụy Sĩ với dãy Alps, hồ Geneva, Lucerne và tàu hỏa leo núi. Thiên nhiên trong lành, đồng hồ và sô-cô-la tạo nên hành trình nghỉ dưỡng đẳng cấp.",
+        image: "https://images.unsplash.com/photo-1530122037265-a5f1f91d3b99?w=1200&q=85",
+        images: [
+          "https://images.unsplash.com/photo-1530122037265-a5f1f91d3b99?w=600&q=80",
+          "https://images.unsplash.com/photo-1506905925346-21bda4d32df4?w=600&q=80",
+          "https://images.unsplash.com/photo-1502602898657-3e91760cbb34?w=600&q=80",
+          "https://images.unsplash.com/photo-1493976040374-85c8e12f0c0e?w=600&q=80",
+          "https://images.unsplash.com/photo-1525625293386-3f8f99389edd?w=600&q=80"
+        ],
+        services: ["Tàu hỏa leo núi, Jungfrau", "Hồ Geneva, Lucerne", "Zermatt, Matterhorn", "Sô-cô-la, đồng hồ", "Trượt tuyết, trekking"]
+      }
+    };
+
+    function getSlug() {
+      const params = new URLSearchParams(window.location.search);
+      return params.get('diem') || '';
+    }
+
+    function render(d, slug) {
+      document.title = d.name + ' — DreamTravel';
+      const main = document.getElementById('main-content');
+      const notFound = document.getElementById('not-found');
+      notFound.style.display = 'none';
+
+      const hero = document.createElement('div');
+      hero.className = 'detail-hero';
+      hero.style.backgroundImage = `url('${d.image}')`;
+      hero.innerHTML = `<div class="inner"><span class="region-tag">${d.region}</span><h1>${d.name}</h1></div>`;
+
+      const breadcrumb = document.createElement('div');
+      breadcrumb.className = 'breadcrumb';
+      breadcrumb.innerHTML = `<a href="index.html">Trang chủ</a> / <a href="diem-den.html">Điểm đến</a> / ${d.name}`;
+
+      const content = document.createElement('div');
+      content.className = 'content-wrap';
+      content.innerHTML = `
+        <div class="price-duration">
+          <div class="item"><strong>${d.price}</strong><span>Giá tour/khách</span></div>
+          <div class="item"><strong>${d.duration}</strong><span>Thời gian</span></div>
+        </div>
+        <div class="intro">${d.intro}</div>
+        <h2 class="section-title">Hình ảnh</h2>
+        <div class="gallery">
+          ${d.images.map(img => `<img src="${img}" alt="${d.name}">`).join('')}
+        </div>
+        <h2 class="section-title">Dịch vụ tại ${d.name}</h2>
+        <ul class="services-list">
+          ${d.services.map(s => `<li>${s}</li>`).join('')}
+        </ul>
+        <div class="cta-buttons">
+          <a href="dat-tour.html?diem=${slug}#contact" class="btn btn-primary">Đặt tour ngay</a>
+          <a href="dat-tour.html?diem=${slug}#contact" class="btn btn-outline">Liên hệ tư vấn</a>
+        </div>
+      `;
+
+      main.insertBefore(hero, notFound);
+      main.insertBefore(breadcrumb, notFound);
+      main.appendChild(content);
+    }
+
+    const slug = getSlug();
+    if (slug && DATA[slug]) {
+      render(DATA[slug], slug);
+    } else {
+      document.getElementById('not-found').style.display = 'block';
+    }
+  </script>
+</body>
+</html>
